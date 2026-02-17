@@ -1,0 +1,61 @@
+╔══════════════════════════════════════════════════════════════╗
+║          🌾 KrishiMitra - QUICK START GUIDE 🌾              ║
+╚══════════════════════════════════════════════════════════════╝
+
+STEP 1: INSTALL DEPENDENCIES
+────────────────────────────────────────────────────────────────
+Open PowerShell in this folder and run:
+    pip install -r requirements.txt
+
+STEP 2: START THE APPLICATION
+────────────────────────────────────────────────────────────────
+METHOD A (Easiest - Double-click):
+    ➤ start.bat
+
+METHOD B (PowerShell):
+    ➤ .\start.ps1
+
+METHOD C (Manual - 2 terminals needed):
+    Terminal 1: python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+    Terminal 2: streamlit run app.py
+
+STEP 3: OPEN YOUR BROWSER
+────────────────────────────────────────────────────────────────
+    Frontend: http://localhost:8501
+    Backend:  http://127.0.0.1:8000
+    API Docs: http://127.0.0.1:8000/docs
+
+TROUBLESHOOTING
+────────────────────────────────────────────────────────────────
+❌ Connection Error?
+   → Make sure backend is running first (step 2)
+
+❌ Import Error?
+   → Run: pip install -r requirements.txt
+
+❌ Port in use?
+   → Close other apps or use different port
+
+TEST YOUR SYSTEM
+────────────────────────────────────────────────────────────────
+    python test_system.py
+
+FEATURES
+────────────────────────────────────────────────────────────────
+✓ Expert Crop Diagnosis (AI-powered)
+✓ Live Mandi Prices
+✓ Disease Detection from Images
+✓ Government Schemes Finder
+✓ Crop Recommendations
+✓ 9 Indian Languages Support
+✓ Audio Advice (Text-to-Speech)
+
+NEED HELP?
+────────────────────────────────────────────────────────────────
+📖 Read: README_SETUP.md (detailed guide)
+📖 Read: SYSTEM_FIXED.md (what was fixed)
+
+═══════════════════════════════════════════════════════════════
+            System Fixed and Ready to Use! 🚀
+═══════════════════════════════════════════════════════════════
+

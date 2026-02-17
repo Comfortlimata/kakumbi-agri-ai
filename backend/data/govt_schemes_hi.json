@@ -1,0 +1,51 @@
+{
+  "national_schemes": [
+    {
+      "name": "प्रधानमंत्री किसान सम्मान निधि (पीएम-किसान)",
+      "description": "सभी भूमिधारक किसान परिवारों को प्रति वर्ष ₹6,000 की आय सहायता प्रदान करता है।",
+      "eligibility_criteria": {
+        "min_land_holding_acres": 0.1
+      },
+      "link": "https://pmkisan.gov.in/"
+    },
+    {
+      "name": "प्रधानमंत्री फसल बीमा योजना (पीएमएफबीवाई)",
+      "description": "फसल खराब होने की स्थिति में किसानों को बीमा कवरेज और वित्तीय सहायता प्रदान करता है।",
+      "eligibility_criteria": {
+        "is_loanee": true,
+        "grows_notified_crops": true
+      },
+      "link": "https://pmfby.gov.in/"
+    }
+  ],
+  "state_specific_schemes": {
+    "Rajasthan": [
+      {
+        "name": "मुख्यमंत्री बीज स्वावलंबन योजना",
+        "description": "किसानों को बीज उत्पादन के मामले में आत्मनिर्भर बनाना है।",
+        "eligibility_criteria": {
+          "min_land_holding_acres": 0.5
+        },
+        "link": "http://www.agriculture.rajasthan.gov.in/content/agriculture/en/Agriculture-Department-dep/schemes-and-programs1/state-plan/Mukhya-mantri-Beej-Swavalamban-Yojna.html"
+      },
+      {
+        "name": "महिला किसान सशक्तिकरण परियोजना",
+        "description": "कृषि में महिलाओं को सशक्त बनाने के लिए विशेष योजना।",
+        "eligibility_criteria": {
+          "gender": "Female"
+        },
+        "link": "#"
+      }
+    ],
+    "Maharashtra": [
+      {
+        "name": "महात्मा ज्योतिराव फुले शेतकरी कर्जमुक्ति योजना",
+        "description": "किसानों को उनके कर्ज के बोझ से मुक्त करने के लिए एक ऋण माफी योजना।",
+        "eligibility_criteria": {
+          "is_loanee": true
+        },
+        "link": "https://mjpsky.maharashtra.gov.in/"
+      }
+    ]
+  }
+}
