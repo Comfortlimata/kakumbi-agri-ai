@@ -5,19 +5,33 @@ from typing import Optional
 
 def load_schemes_data(language: str = 'en'):
     """
-    Loads the government schemes data from a language-specific JSON file.
+    Loads the government schemes data from Zambian programs.
     """
-    filename = f'backend/data/govt_schemes_{language}.json'
+    # Try to load Zambian programs first
     try:
-        with open(filename, 'r', encoding='utf-8') as f:
-            return json.load(f)
+        with open('backend/data/zambian_programs.json', 'r', encoding='utf-8') as f:
+            zambian_data = json.load(f)
+            # Convert the programs dict format to schemes list format
+            schemes_list = []
+            for key, program in zambian_data.items():
+                scheme = {
+                    "id": key,
+                    "name": program.get("name", key),
+                    "description": program.get("description", ""),
+                    "eligibility_criteria": {
+                        "description": program.get("eligibility", ""),
+                        "min_land_holding_acres": 0.5  # Default for most Zambian programs
+                    },
+                    "benefits": program.get("benefit", ""),
+                    "contact": program.get("contact", ""),
+                    "phone": program.get("phone", ""),
+                    "category": program.get("category", "general")
+                }
+                schemes_list.append(scheme)
+            return {"schemes": schemes_list}
     except (FileNotFoundError, json.JSONDecodeError):
-        print(f"Warning: {filename} not found. Falling back to English.")
-        try:
-            with open('backend/data/govt_schemes_en.json', 'r', encoding='utf-8') as f:
-                return json.load(f)
-        except (FileNotFoundError, json.JSONDecodeError):
-            return {}
+        print(f"Warning: zambian_programs.json not found. Returning empty list.")
+        return {"schemes": []}
 
 def check_eligibility(scheme: dict, farmer_profile: dict) -> bool:
     """
@@ -48,26 +62,35 @@ def get_schemes_for_farmer(state: str, farmer_profile: dict, language: str = 'en
     Retrieves a personalized list of government schemes a farmer is eligible for.
     """
     all_schemes_data = load_schemes_data(language)
-    
-    # Combine national and state-specific schemes into one list
-    national_schemes = all_schemes_data.get("national_schemes", [])
-    state_schemes = all_schemes_data.get("state_specific_schemes", {}).get(state.title(), [])
-    all_available_schemes = national_schemes + state_schemes
-    
-    # Filter the schemes based on the farmer's profile
-    eligible_schemes = [
-        scheme for scheme in all_available_schemes 
-        if check_eligibility(scheme, farmer_profile)
-    ]
-    
-    if not eligible_schemes:
-        return {"message": "Based on the provided profile, no specific schemes were found. Please check the general list."}
-        
+    all_available_schemes = all_schemes_data.get("schemes", [])
+
+    # For Zambian context, show all programs since most are accessible nationwide
+    # Sort by relevance to the farmer's profile
+    eligible_schemes = []
+    other_schemes = []
+
+    for scheme in all_available_schemes:
+        if check_eligibility(scheme, farmer_profile):
+            eligible_schemes.append(scheme)
+        else:
+            # Still show them but mark them differently
+            other_schemes.append(scheme)
+
+    # Combine: eligible first, then others
+    all_filtered = eligible_schemes + other_schemes
+
+    if not all_filtered:
+        return {
+            "message": "No schemes available",
+            "schemes": []
+        }
+
     return {
-        "query": {
+        "location": {
             "state": state,
-            "language": language,
-            "farmer_profile": farmer_profile
+            "country": "Zambia"
         },
-        "eligible_schemes": eligible_schemes
+        "language": language,
+        "farmer_profile": farmer_profile,
+        "schemes": all_filtered
     }

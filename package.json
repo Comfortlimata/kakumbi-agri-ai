@@ -1,0 +1,25 @@
+{
+  "name": "kakumbi-agri-ai-i18n",
+  "version": "1.0.0",
+  "description": "Translation import tools for Kakumbi Agri AI",
+  "private": true,
+  "scripts": {
+    "import-translations": "node scripts/import-translations.js translations/template-translations.csv"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Comfortlimata/kakumbi-agri-ai.git"
+  },
+  "keywords": [
+    "i18n",
+    "translations",
+    "localization",
+    "zambia",
+    "agriculture"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
+

@@ -1,0 +1,107 @@
+{
+  "FISP": {
+    "name": "Farmer Input Support Programme",
+    "name_bem": "Programu ya Kutushapo Abalimi",
+    "name_ny": "Pulogalamu Yothandizira Alimi",
+    "description": "Provides subsidized fertilizer and seed to smallholder farmers to enhance food security and increase agricultural productivity",
+    "description_bem": "Icitumbulusha ca kutushapo abalimi ifilishishi na imbuto sha mutende uukufwafye",
+    "description_ny": "Imapereka feteleza ndi mbewu zotsika mtengo kwa alimi ang'onoang'ono",
+    "eligibility": "Small-scale farmers with 0.5-5 hectares of land",
+    "benefit": "50kg fertilizer + 10kg seed at subsidized rates (approximately 75% subsidy)",
+    "contact": "Ministry of Agriculture, District Agricultural Offices",
+    "phone": "+260-211-253166",
+    "category": "input_support"
+  },
+  "CEEC": {
+    "name": "Citizens Economic Empowerment Commission",
+    "name_bem": "Icommission ya Kutushapo Abantu mu Byuma",
+    "name_ny": "Komisheni ya Kutukula Zachuma",
+    "description": "Provides loans and grants for agribusiness development, value addition, and agricultural entrepreneurship",
+    "description_bem": "Yaapeela ingwebo sha kubomba imilimo ya kulima na byakula",
+    "description_ny": "Imapereka ngongole ndi zopereka za ulimi wachuma",
+    "eligibility": "Zambian citizens with viable agribusiness plans",
+    "benefit": "Loans from K10,000 to K500,000 at reduced interest rates",
+    "contact": "www.ceec.org.zm, Provincial CEEC Offices",
+    "phone": "+260-211-256424",
+    "category": "financial_support"
+  },
+  "ZNFU": {
+    "name": "Zambia National Farmers Union Support",
+    "name_bem": "Ubumushi bwa Abalimi ba Zambia",
+    "name_ny": "Mgwirizano wa Alimi wa Zambia",
+    "description": "Farmer advocacy organization providing training, market linkages, and collective bargaining support",
+    "description_bem": "Calo ca kutushapo abalimi mu kwisambilila na kupeelamo amano",
+    "description_ny": "Bungwe la alimi lomwe limaphunzitsa ndi kuthandiza kupeza misika",
+    "eligibility": "All farmers (membership-based)",
+    "benefit": "Training programs, market information, group marketing, advocacy",
+    "contact": "www.znfu.org.zm, Provincial ZNFU Offices",
+    "phone": "+260-211-252794",
+    "category": "farmer_organization"
+  },
+  "CONSERVATION_AGRICULTURE": {
+    "name": "Conservation Agriculture Promotion Programme",
+    "name_bem": "Programu ya Kulima Ukupona Ifumba",
+    "name_ny": "Pulogalamu ya Ulimi Wosunga Nthaka",
+    "description": "Promotes sustainable farming practices including minimum tillage, crop rotation, and soil cover to improve soil health and water retention",
+    "description_bem": "Yatendeka imilimo ya kulima iyisunga ifumba no kucindika amenshi",
+    "description_ny": "Imalimbikitsa njira za ulimi zosunga nthaka ndi madzi",
+    "eligibility": "All farmers interested in sustainable agriculture",
+    "benefit": "Training, demonstration plots, starter packs for conservation farming",
+    "contact": "Ministry of Agriculture - Conservation Agriculture Unit",
+    "phone": "+260-211-253166",
+    "category": "training"
+  },
+  "IRRIGATION": {
+    "name": "Small-Scale Irrigation Support",
+    "name_bem": "Kutushapo Abalimi mu Kuthilisha",
+    "name_ny": "Chithandizo cha Ulimi Wothirira",
+    "description": "Provides support for small-scale irrigation infrastructure including treadle pumps, drip systems, and water harvesting",
+    "description_bem": "Yaapeela ifitushilo fya kuthilisha ifibala",
+    "description_ny": "Imapereka zida zothirira minda",
+    "eligibility": "Farmers with access to water sources",
+    "benefit": "Subsidized irrigation equipment, technical training",
+    "contact": "Ministry of Agriculture - Irrigation Department",
+    "phone": "+260-211-253166",
+    "category": "infrastructure"
+  },
+  "LIMA_CREDIT": {
+    "name": "Lima Credit Scheme",
+    "name_bem": "Ngwebo sha Lima",
+    "name_ny": "Ngongole za Lima",
+    "description": "Seasonal credit facility for farmers to purchase inputs like seed, fertilizer, and chemicals",
+    "description_bem": "Ngwebo sha kushitila abalimi ukugula imbuto na filishishi",
+    "description_ny": "Ngongole zogulira zofunika pa ulimi",
+    "eligibility": "Registered farmers with farming experience",
+    "benefit": "Input credit repayable after harvest",
+    "contact": "Commercial banks, Agricultural Finance Companies",
+    "phone": "Contact local banks",
+    "category": "financial_support"
+  },
+  "COOPERATIVE_SUPPORT": {
+    "name": "Agricultural Cooperative Development",
+    "name_bem": "Kutushapo Amakwebo ya Balimi",
+    "name_ny": "Chitukuko cha Makoperative a Ulimi",
+    "description": "Support for formation and strengthening of farmer cooperatives for better market access and economies of scale",
+    "description_bem": "Kutushapo abalimi ukubomba amakwebo ya kugulisha fyakula",
+    "description_ny": "Kuthandiza kupanga magulu a alimi kuti apeze misika yabwino",
+    "eligibility": "Groups of 10+ farmers",
+    "benefit": "Training, registration support, market linkages",
+    "contact": "Ministry of Commerce - Cooperative Development",
+    "phone": "+260-211-228301",
+    "category": "farmer_organization"
+  },
+  "WEATHER_INSURANCE": {
+    "name": "Weather Index Insurance",
+    "name_bem": "Insurance ya Nyengo",
+    "name_ny": "Inshuwaransi ya Nyengo",
+    "description": "Insurance protection against weather-related crop failures (drought, excessive rain, frost)",
+    "description_bem": "Chiteko ca kusweka fyakula nga nyengo yaikosa",
+    "description_ny": "Chitetezo cha mbewu zikawonongeka chifukwa cha nyengo",
+    "eligibility": "All farmers (premium-based)",
+    "benefit": "Payout when adverse weather conditions occur",
+    "contact": "ZNFU, Insurance Companies (e.g., Pula Advisors)",
+    "phone": "+260-211-252794",
+    "category": "insurance"
+  }
+}
+

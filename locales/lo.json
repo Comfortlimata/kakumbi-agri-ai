@@ -1,0 +1,12 @@
+{
+  "app": {
+    "header": "🇿🇲 Kakumbi Agri AI",
+    "subheader": "Musole wa Lilimo mu Zambia 🌽",
+    "chooseLanguage": "Lute Sinene:",
+    "sidebarInfo": "Lute sinene sa gago kuti upate musole wa Kakumbi."
+  },
+  "tabs": {
+    "expertDiagnosis": "👩‍⚕️ Kufufuzana Lusembu",
+    "marketPrices": "📈 Mazulo a Muano"
+  }
+}

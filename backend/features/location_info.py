@@ -1,71 +1,100 @@
 # backend/features/location_info.py
 
-# A sample database mapping districts in Rajasthan to their Agro-Climatic Zone (ACZ)
-# This new version includes recommended crops for each zone.
-RAJASTHAN_ACZ_MAP = {
-    # Zone IVa: Sub-Humid Southern Plains and Aravalli Hills
-    "udaipur": {
-        "name": "Sub-Humid Southern Plains and Aravalli Hills (Zone IVa)",
-        "crops": ["Maize", "Soybean", "Gram", "Wheat", "Mustard"]
-    },
-    "chittorgarh": {
-        "name": "Sub-Humid Southern Plains and Aravalli Hills (Zone IVa)",
-        "crops": ["Maize", "Soybean", "Gram", "Wheat", "Mustard"]
-    },
-    "bhilwara": {
-        "name": "Sub-Humid Southern Plains and Aravalli Hills (Zone IVa)",
-        "crops": ["Maize", "Cotton", "Wheat", "Gram", "Groundnut"]
+# Zambian Agro-Climatic Zones and Recommended Crops
+# Based on Natural Regions and rainfall patterns
+ZAMBIA_ACZ_MAP = {
+    # Lusaka Province - Region IIb (Natural Region IIb): Sub-humid, Maize belt
+    "lusaka": {
+        "name": "Lusaka Province - Natural Region IIb (Sub-humid Maize Belt)",
+        "crops": ["Maize", "Soybean", "Cotton", "Groundnuts", "Tobacco"]
     },
 
-    # Zone IIa: Transitional Plain of Luni Basin
-    "pali": {
-        "name": "Transitional Plain of Luni Basin (Zone IIa)",
-        "crops": ["Sesame", "Mustard", "Wheat", "Barley", "Guar"]
-    },
-    "jodhpur": {
-        "name": "Transitional Plain of Luni Basin (Zone IIa)",
-        "crops": ["Bajra (Pearl Millet)", "Moong", "Moth", "Guar", "Wheat"]
+    # Copperbelt Province - Region IIa: Semi-arid, mining region
+    "copperbelt": {
+        "name": "Copperbelt Province - Natural Region IIa (Semi-arid)",
+        "crops": ["Maize", "Cassava", "Sweet Potato", "Soybean", "Beans"]
     },
 
-    # Zone Ia: Arid Western Plains
-    "jaisalmer": {
-        "name": "Arid Western Plains (Zone Ia)",
-        "crops": ["Bajra (Pearl Millet)", "Moth Bean", "Guar", "Mustard (irrigated)"]
+    # Eastern Province - Region IIa/IIb: Semi-arid to sub-humid
+    "eastern": {
+        "name": "Eastern Province - Natural Region IIa/IIb (Semi-arid to Sub-humid)",
+        "crops": ["Tobacco", "Groundnuts", "Maize", "Soybean", "Beans"]
     },
-    "barmer": {
-        "name": "Arid Western Plains (Zone Ia)",
-        "crops": ["Bajra (Pearl Millet)", "Moth Bean", "Guar", "Til (Sesame)"]
+
+    # Northern Province - Region IIb/I: Wetter region, suitable for cotton
+    "northern": {
+        "name": "Northern Province - Natural Region IIb/I (Sub-humid to Humid)",
+        "crops": ["Cotton", "Maize", "Groundnuts", "Cassava", "Beans"]
     },
+
+    # Southern Province - Region IIa/I: Semi-arid to humid
+    "southern": {
+        "name": "Southern Province - Natural Region IIa/I (Semi-arid to Humid)",
+        "crops": ["Maize", "Sorghum", "Millet", "Cowpeas", "Cotton"]
+    },
+
+    # Western Province - Region I: Wet region, low population
+    "western": {
+        "name": "Western Province - Natural Region I (Humid)",
+        "crops": ["Maize", "Cotton", "Cassava", "Groundnuts", "Soybean"]
+    },
+
+    # Central Province - Region IIb: Sub-humid, central maize belt
+    "central": {
+        "name": "Central Province - Natural Region IIb (Sub-humid Maize Belt)",
+        "crops": ["Maize", "Soybean", "Wheat", "Sunflower", "Groundnuts"]
+    },
+
+    # North Western Province - Region I: Wet region, low density
+    "north western": {
+        "name": "North Western Province - Natural Region I (Humid)",
+        "crops": ["Maize", "Cotton", "Cassava", "Groundnuts", "Soybean"]
+    },
+
+    # Muchinga Province - Region IIa/IIb: Semi-arid to sub-humid
+    "muchinga": {
+        "name": "Muchinga Province - Natural Region IIa/IIb (Semi-arid to Sub-humid)",
+        "crops": ["Cassava", "Maize", "Groundnuts", "Soybean", "Beans"]
+    },
+
+    # Luapula Province - Region I: Wet region
+    "luapula": {
+        "name": "Luapula Province - Natural Region I (Humid)",
+        "crops": ["Cassava", "Maize", "Cotton", "Groundnuts", "Beans"]
+    }
 }
 
 def get_agro_climatic_zone_info(city: str, state: str):
     """
-    Looks up all information for a given city/district.
+    Looks up all information for a given city/district in Zambia.
     """
-    if state.lower() == "rajasthan":
-        # Return the zone's dictionary if the city is in our map, otherwise return None
-        return RAJASTHAN_ACZ_MAP.get(city.lower())
-    
+    if state.lower() in ["zambia", "lusaka", "copperbelt", "eastern", "northern", "southern", "western", "central", "north western", "muchinga", "luapula"]:
+        # Return the zone's dictionary for the region
+        return ZAMBIA_ACZ_MAP.get(state.lower())
+    elif city.lower() in ZAMBIA_ACZ_MAP:
+        # Also support city names as fallback
+        return ZAMBIA_ACZ_MAP.get(city.lower())
+
     return None
 
 def get_recommended_crops(city: str, state: str):
     """
-    Returns a list of recommended crops for a given location.
+    Returns a list of recommended crops for a given Zambian location.
     """
     zone_info = get_agro_climatic_zone_info(city, state)
     if zone_info and "crops" in zone_info:
         return zone_info["crops"]
     
     # Return a default list if the location is not found
-    return ["General crop recommendations not available for this area."]
+    return ["Maize", "Soybean", "Groundnuts", "Cotton", "Beans"]
 
 def get_agro_climatic_zone_name(city: str, state: str):
     """
-    Returns just the name of the Agro-Climatic Zone.
+    Returns just the name of the Agro-Climatic Zone for Zambia.
     """
     zone_info = get_agro_climatic_zone_info(city, state)
     if zone_info and "name" in zone_info:
         return zone_info["name"]
     
-    return f"General {state} Zone"
+    return f"Zambian {state} Province"
 

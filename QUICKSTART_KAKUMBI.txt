@@ -1,0 +1,317 @@
+╔══════════════════════════════════════════════════════════════════╗
+║                 🇿🇲 KAKUMBI AGRI AI QUICK START 🇿🇲              ║
+║              AI-Powered Farming Assistant for Zambia             ║
+╚══════════════════════════════════════════════════════════════════╝
+
+📍 PROJECT LOCATION: C:\laragon\www\kakumbi-agri-ai
+
+═══════════════════════════════════════════════════════════════════
+  🚀 QUICK START (3 STEPS)
+═══════════════════════════════════════════════════════════════════
+
+STEP 1: GET FREE GROQ API KEY (2 minutes)
+──────────────────────────────────────────
+1. Open browser: https://console.groq.com/keys
+2. Sign up with GitHub or Google
+3. Click "Create API Key"
+4. Name it: "Kakumbi-Agri-AI"
+5. Copy the key (starts with "gsk_")
+
+STEP 2: CONFIGURE API KEY
+──────────────────────────
+1. Open file: backend\config.py
+2. Find line: GROQ_API_KEY = "gsk_placeholder..."
+3. Replace with: GROQ_API_KEY = "gsk_YOUR_ACTUAL_KEY_HERE"
+4. Save file
+
+STEP 3: START THE APP
+──────────────────────
+Double-click: START_KAKUMBI.bat
+
+OR manually:
+
+Terminal 1 - Backend:
+> cd C:\laragon\www\kakumbi-agri-ai
+> python -m uvicorn backend.main:app --reload
+
+Terminal 2 - Frontend:
+> cd C:\laragon\www\kakumbi-agri-ai
+> streamlit run app.py
+
+Open browser: http://localhost:8501
+
+═══════════════════════════════════════════════════════════════════
+  📦 FIRST TIME SETUP (One-time)
+═══════════════════════════════════════════════════════════════════
+
+1. Install Python 3.10+ from https://www.python.org
+2. Open PowerShell in project folder
+3. Run: pip install -r requirements.txt
+4. Configure Groq API key (see above)
+5. Test: python test_kakumbi_system.py
+
+═══════════════════════════════════════════════════════════════════
+  ✅ VERIFY INSTALLATION
+═══════════════════════════════════════════════════════════════════
+
+Run test suite:
+> python test_kakumbi_system.py
+
+Expected output:
+✅ Dependencies................ PASSED
+✅ Backend Modules............. PASSED
+✅ Configuration............... PASSED
+✅ Market Data................. PASSED
+✅ Government Programs......... PASSED
+✅ Market Prices Function...... PASSED
+✅ Groq API.................... PASSED
+
+═══════════════════════════════════════════════════════════════════
+  🌾 FEATURES AVAILABLE
+═══════════════════════════════════════════════════════════════════
+
+1. 👩‍⚕️ EXPERT DIAGNOSIS
+   - Select Zambian crop (Maize, Tobacco, Cotton, etc.)
+   - Describe problem
+   - Get AI diagnosis and solutions
+   - Organic & chemical recommendations
+
+2. 📈 MARKET PRICES
+   - Live prices in Kwacha (K)
+   - Filter by province and crop
+   - See best markets
+   - 41+ markets across Zambia
+
+3. 🌿 CROP HEALTH
+   - Upload plant photos
+   - Get disease detection
+   - Treatment recommendations
+
+4. 📜 GOVERNMENT PROGRAMS
+   - FISP (Input Support)
+   - CEEC (Loans)
+   - ZNFU (Farmer Union)
+   - Conservation Agriculture
+   - Irrigation Support
+
+5. 🌍 CROP RECOMMENDATIONS
+   - Weather-based advice
+   - Season-specific tips
+   - Zambian climate context
+
+═══════════════════════════════════════════════════════════════════
+  🗣️ LANGUAGES SUPPORTED
+═══════════════════════════════════════════════════════════════════
+
+✅ English (Full support)
+✅ Bemba - iciBemba (Basic translations)
+✅ Nyanja - Chichewa (Basic translations)
+
+Change language in sidebar.
+
+═══════════════════════════════════════════════════════════════════
+  🌽 ZAMBIAN CROPS SUPPORTED
+═══════════════════════════════════════════════════════════════════
+
+Main Crops:
+• Maize (most important)
+• Tobacco
+• Cotton
+• Cassava
+• Sweet Potato
+
+Legumes:
+• Groundnuts
+• Soybean
+• Beans
+• Cowpeas
+
+Cereals:
+• Wheat
+• Rice
+• Sorghum
+• Millet
+• Sunflower
+
+═══════════════════════════════════════════════════════════════════
+  🗺️ PROVINCES COVERED
+═══════════════════════════════════════════════════════════════════
+
+• Central Province
+• Copperbelt Province
+• Eastern Province
+• Luapula Province
+• Lusaka Province
+• Muchinga Province
+• Northern Province
+• North-Western Province
+• Southern Province
+• Western Province
+
+═══════════════════════════════════════════════════════════════════
+  🌧️ ZAMBIAN SEASONS
+═══════════════════════════════════════════════════════════════════
+
+RAINY SEASON: November - April
+- Best for planting
+- Monitor Fall Armyworm
+- Check drainage
+
+DRY SEASON: May - October
+- Irrigation critical
+- Harvest main crops
+- Prepare land
+
+═══════════════════════════════════════════════════════════════════
+  💰 MARKET PRICES INFO
+═══════════════════════════════════════════════════════════════════
+
+Sample Markets:
+• Lusaka: Soweto Market, City Market
+• Eastern: Chipata Market, Lundazi Market
+• Southern: Choma Market, Monze Market
+• Central: Kabwe Market, Mkushi Market
+• Copperbelt: Ndola Market, Kitwe Market
+
+Prices shown in: Kwacha (K) per kilogram
+
+═══════════════════════════════════════════════════════════════════
+  🔧 TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════
+
+PROBLEM: "Invalid API Key" error
+SOLUTION: Update backend/config.py with correct Groq key
+
+PROBLEM: "Module 'groq' not found"
+SOLUTION: pip install groq
+
+PROBLEM: Backend won't start
+SOLUTION: Check port 8000 is free, or use: --port 8001
+
+PROBLEM: No market data showing
+SOLUTION: Ensure backend/data/zambian_markets.csv exists
+
+PROBLEM: AI responses in wrong language
+SOLUTION: Check language selection in sidebar
+
+═══════════════════════════════════════════════════════════════════
+  📁 IMPORTANT FILES
+═══════════════════════════════════════════════════════════════════
+
+app.py                              Main UI application
+backend/config.py                   ⚠️ API keys & Zambian settings
+backend/main.py                     Backend API server
+backend/data/zambian_markets.csv    Market price data
+backend/data/zambian_programs.json  Government programs
+test_kakumbi_system.py             System tests
+START_KAKUMBI.bat                  Quick start script
+
+═══════════════════════════════════════════════════════════════════
+  📚 DOCUMENTATION
+═══════════════════════════════════════════════════════════════════
+
+README_KAKUMBI.md           Full documentation
+CONVERSION_SUMMARY.md       All changes made from original
+ZAMBIAN_AGRICULTURE_SETUP.md Detailed Zambian context
+QUICKSTART_KAKUMBI.txt      This file
+
+═══════════════════════════════════════════════════════════════════
+  🌐 DEPLOYMENT OPTIONS
+═══════════════════════════════════════════════════════════════════
+
+OPTION 1: Streamlit Cloud (FREE)
+1. Push to GitHub
+2. Visit: https://share.streamlit.io
+3. Connect repository
+4. Deploy!
+
+OPTION 2: Local Network
+1. Find IP: ipconfig
+2. Start: streamlit run app.py --server.address 0.0.0.0
+3. Access: http://YOUR_IP:8501
+
+OPTION 3: Railway.app
+1. Sign up at railway.app
+2. Deploy from GitHub
+3. Get custom domain
+
+═══════════════════════════════════════════════════════════════════
+  💡 TIPS FOR ZAMBIAN FARMERS
+═══════════════════════════════════════════════════════════════════
+
+1. Use Expert Diagnosis for Fall Armyworm problems
+2. Check Market Prices before harvesting
+3. Apply for FISP before planting season
+4. Monitor weather forecasts during rainy season
+5. Join ZNFU for group marketing benefits
+6. Consider Conservation Agriculture techniques
+7. Get Weather Insurance for drought protection
+
+═══════════════════════════════════════════════════════════════════
+  📞 SUPPORT & RESOURCES
+═══════════════════════════════════════════════════════════════════
+
+Groq API:              https://console.groq.com
+Ministry of Agric:     https://www.agriculture.gov.zm
+ZNFU:                  https://www.znfu.org.zm
+CEEC:                  https://www.ceec.org.zm
+
+Technical Support:
+- Streamlit Docs:      https://docs.streamlit.io
+- FastAPI Docs:        https://fastapi.tiangolo.com
+- Groq Docs:           https://console.groq.com/docs
+
+═══════════════════════════════════════════════════════════════════
+  ✨ WHAT'S DIFFERENT FROM ORIGINAL
+═══════════════════════════════════════════════════════════════════
+
+CHANGED:
+❌ Indian branding → ✅ Zambian branding
+❌ Gemini AI (Paid) → ✅ Groq AI (FREE)
+❌ Rupees (₹) → ✅ Kwacha (K)
+❌ Indian crops → ✅ Zambian crops
+❌ Hindi/Bengali → ✅ Bemba/Nyanja
+❌ Mandi prices → ✅ Zambian markets
+❌ PM-KISAN → ✅ FISP/CEEC
+
+UNCHANGED:
+✅ Weather API (works globally)
+✅ Disease detection
+✅ FastAPI backend
+✅ Streamlit frontend
+✅ Text-to-speech
+
+═══════════════════════════════════════════════════════════════════
+  🎯 NEXT STEPS
+═══════════════════════════════════════════════════════════════════
+
+1. ⚠️ Get Groq API key (https://console.groq.com/keys)
+2. Update backend/config.py
+3. Run: python test_kakumbi_system.py
+4. Double-click: START_KAKUMBI.bat
+5. Open: http://localhost:8501
+6. Test all features
+7. Share with farmer communities!
+
+═══════════════════════════════════════════════════════════════════
+  📊 SYSTEM REQUIREMENTS
+═══════════════════════════════════════════════════════════════════
+
+Operating System:   Windows 10/11, macOS, Linux
+Python Version:     3.10 or higher
+RAM:                4GB minimum (8GB recommended)
+Storage:            500MB for app + dependencies
+Internet:           Required for AI responses and weather
+Browser:            Chrome, Firefox, Edge, Safari
+
+═══════════════════════════════════════════════════════════════════
+
+Made with ❤️ for Zambian Farmers 🇿🇲🌽
+
+Last Updated: February 18, 2026
+Version: 2.0 (Kakumbi Edition)
+Based on: KrishiMitra (India)
+Powered by: Groq AI (FREE)
+
+═══════════════════════════════════════════════════════════════════
+

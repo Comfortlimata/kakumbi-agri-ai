@@ -1,0 +1,12 @@
+{
+  "app": {
+    "header": "🇿🇲 Kakumbi Agri AI",
+    "subheader": "Chithandizo cha Ulimi mu Zambia 🌽",
+    "chooseLanguage": "Sankhani Chilankhulo:",
+    "sidebarInfo": "Sankhani chilankhulo chanu kuti mupeze chithandizo cha Kakumbi."
+  },
+  "tabs": {
+    "expertDiagnosis": "👩‍⚕️ Kufufuza Mbewu",
+    "marketPrices": "📈 Mitengo ya Msika"
+  }
+}

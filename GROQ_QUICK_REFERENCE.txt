@@ -1,0 +1,237 @@
+═══════════════════════════════════════════════════════════════════════════
+                    🇿🇲 KAKUMBI AGRI AI - GROQ API SETUP
+                              QUICK REFERENCE
+═══════════════════════════════════════════════════════════════════════════
+
+STATUS: ✅ Groq installed v1.0.0 - READY FOR YOUR API KEY
+
+
+⚡ 3 QUICK STEPS TO GET STARTED
+═══════════════════════════════════════════════════════════════════════════
+
+STEP 1: GET API KEY (https://console.groq.com/keys)
+───────────────────────────────────────────────────
+  Sign up → Create API Key → Copy (starts with gsk_)
+
+STEP 2: ADD TO CONFIG
+───────────────────────────────────────────────────
+  File: backend/config.py
+  Line 7: GROQ_API_KEY = "gsk_your_key_here"
+  Save!
+
+STEP 3: VERIFY & RUN
+───────────────────────────────────────────────────
+  python test_kakumbi_system.py
+  streamlit run app.py
+  Open: http://localhost:8501
+
+
+📋 ESSENTIAL COMMANDS
+═══════════════════════════════════════════════════════════════════════════
+
+Navigate to project:
+  cd C:\laragon\www\kakumbi-agri-ai
+
+Activate environment:
+  .\venv\Scripts\Activate.ps1
+
+Test system:
+  python test_kakumbi_system.py
+
+Start backend (Terminal 1):
+  python -m uvicorn backend.main:app --reload
+
+Start frontend (Terminal 2):
+  streamlit run app.py
+
+
+🔧 CONFIGURATION
+═══════════════════════════════════════════════════════════════════════════
+
+File: backend/config.py
+
+Line 7 - Your API Key:
+  GROQ_API_KEY = "gsk_your_key_here"
+
+Line 9 - AI Model:
+  AI_MODEL = "llama3-70b-8192"
+
+Line 10 - Provider:
+  AI_PROVIDER = "groq"
+
+Zambian Settings (already configured):
+  ✅ DEFAULT_CITY = "Lusaka"
+  ✅ CURRENCY = "K" (Kwacha)
+  ✅ ZAMBIAN_CROPS = [14 crops]
+  ✅ ZAMBIAN_PROVINCES = [10 provinces]
+  ✅ RAINY_SEASON = "November-April"
+  ✅ DRY_SEASON = "May-October"
+
+
+💡 FREE TIER LIMITS
+═══════════════════════════════════════════════════════════════════════════
+
+✓ 100 requests per minute
+✓ Unlimited tokens per month
+✓ Full Llama 3 70B model
+✓ <1 second response time
+✓ No credit card required
+
+
+🐛 TROUBLESHOOTING QUICK FIX
+═══════════════════════════════════════════════════════════════════════════
+
+"Groq API key not set"
+  → Add key to backend/config.py line 7, restart
+
+"No module named groq"
+  → python -m pip install groq --upgrade
+
+"Streamlit not found"
+  → python -m pip install streamlit --upgrade
+
+"Connection refused on 8000"
+  → Start backend in another terminal
+
+"Rate limit (100/min)"
+  → Wait 60 seconds, retry
+
+
+📚 DOCUMENTATION
+═══════════════════════════════════════════════════════════════════════════
+
+GROQ_API_SETUP.md
+  → Full detailed guide
+
+GROQ_QUICK_START.md
+  → Command reference
+
+GROQ_INSTALLATION_SIMPLE.txt
+  → Simple text guide
+
+
+🌐 USEFUL LINKS
+═══════════════════════════════════════════════════════════════════════════
+
+Get API Key:
+  https://console.groq.com/keys
+
+Groq Docs:
+  https://console.groq.com/docs
+
+Groq Status:
+  https://status.groq.com
+
+Pricing:
+  https://groq.com/pricing
+
+
+📦 INSTALLED PACKAGES
+═══════════════════════════════════════════════════════════════════════════
+
+✅ groq (1.0.0) - Groq API client
+✅ streamlit - Web UI
+✅ fastapi - Backend
+✅ uvicorn - Server
+✅ requests - HTTP
+✅ pandas - Data
+✅ gtts - Voice
+✅ pydantic - Validation
+
+All ready to use!
+
+
+✨ FEATURES ENABLED
+═══════════════════════════════════════════════════════════════════════════
+
+✅ AI Chatbot (Groq-powered)
+✅ Agricultural Advisor (Groq-powered)
+✅ Productivity Booster (Groq-powered)
+✅ Market Prices (Zambian data)
+✅ Disease Detection (ML models)
+✅ Weather Integration
+✅ Government Schemes
+✅ Text-to-Speech (3 languages)
+
+
+🎯 ZAMBIAN SETUP
+═══════════════════════════════════════════════════════════════════════════
+
+Default Location: Lusaka
+Currency: Kwacha (K)
+
+Crops (14): Maize, Tobacco, Cotton, Cassava, Sweet Potato,
+Groundnuts, Soybean, Wheat, Rice, Sunflower, Beans, Cowpeas,
+Sorghum, Millet
+
+Provinces (10): Central, Copperbelt, Eastern, Luapula, Lusaka,
+Muchinga, Northern, North-Western, Southern, Western
+
+Languages: English, Bemba, Nyanja, Tonga, Lozi
+
+Seasons: Rainy (Nov-Apr), Dry (May-Oct)
+
+
+🚀 LAUNCH COMMANDS
+═══════════════════════════════════════════════════════════════════════════
+
+In PowerShell (2 terminals):
+
+Terminal 1:
+  cd C:\laragon\www\kakumbi-agri-ai
+  .\venv\Scripts\Activate.ps1
+  python -m uvicorn backend.main:app --reload
+
+Terminal 2:
+  cd C:\laragon\www\kakumbi-agri-ai
+  .\venv\Scripts\Activate.ps1
+  streamlit run app.py
+
+Then: Open http://localhost:8501
+
+
+✅ QUICK CHECKLIST
+═══════════════════════════════════════════════════════════════════════════
+
+Before launching:
+  ☐ Get API key from https://console.groq.com/keys
+  ☐ Add to backend/config.py (line 7)
+  ☐ Run: python test_kakumbi_system.py
+  ☐ Confirm: 🎉 ALL TESTS PASSED!
+
+Ready to launch:
+  ☐ Terminal 1: Start backend
+  ☐ Terminal 2: Start frontend
+  ☐ Open: http://localhost:8501
+  ☐ Start asking farming questions!
+
+
+🆘 HELP
+═══════════════════════════════════════════════════════════════════════════
+
+Questions?
+  → Read GROQ_API_SETUP.md
+
+Commands?
+  → See GROQ_QUICK_START.md
+
+Simple guide?
+  → Check GROQ_INSTALLATION_SIMPLE.txt
+
+Test issues?
+  → Run: python test_kakumbi_system.py
+
+Need Groq help?
+  → https://console.groq.com/docs
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+                    YOU'RE READY! GET YOUR API KEY NOW!
+
+                   https://console.groq.com/keys
+
+═══════════════════════════════════════════════════════════════════════════
+
+Kakumbi Agri AI • Groq v1.0.0 • Feb 18, 2026 • ✅ READY
+

@@ -1,0 +1,12 @@
+{
+  "app": {
+    "header": "🇿🇲 Kakumbi Agri AI",
+    "subheader": "Your AI-powered assistant for smart farming in Zambia 🌽",
+    "chooseLanguage": "Choose Language:",
+    "sidebarInfo": "Select your preferred language for a fully translated experience."
+  },
+  "tabs": {
+    "expertDiagnosis": "👩‍⚕️ Expert Diagnosis",
+    "marketPrices": "📈 Market Prices"
+  }
+}

@@ -1,0 +1,710 @@
+/*
+ * Kakumbi Agri AI - Gen-Z PREMIUM Theme Styles
+ * A premium, visually elevated theme with colorful heading bands, glass effects, and repositioned panels
+ *
+ * Color Palette:
+ * - Premium Gold: #F59E0B (Amber)
+ * - Premium Purple: #7C3AED (Violet)
+ * - Premium Teal: #0D9488 (Teal)
+ * - Premium Pink: #EC4899 (Pink)
+ * - Background: #0F0F23 (Deep Dark)
+ * - Surface: #1A1A2E (Dark Surface)
+ * - Glass: rgba(255, 255, 255, 0.05)
+ * - Text: #F8FAFC (Light)
+ *
+ * NAMESPACE: All styles scoped under .theme--genz-premium
+ */
+
+/* ======================================
+   CSS VARIABLES / TOKENS
+   ====================================== */
+
+:root {
+  /* Gen-Z Premium Color Palette */
+  --genz-premium-bg: #0F0F23;
+  --genz-premium-surface: #1A1A2E;
+  --genz-premium-glass: rgba(255, 255, 255, 0.05);
+  --genz-premium-glass-border: rgba(255, 255, 255, 0.1);
+
+  /* Premium Accent Colors */
+  --genz-premium-gold: #F59E0B;
+  --genz-premium-purple: #7C3AED;
+  --genz-premium-teal: #0D9488;
+  --genz-premium-pink: #EC4899;
+  --genz-premium-blue: #3B82F6;
+  --genz-premium-green: #10B981;
+
+  /* Text Colors */
+  --genz-premium-text: #F8FAFC;
+  --genz-premium-text-muted: #94A3B8;
+  --genz-premium-text-subtle: #64748B;
+
+  /* Gradients */
+  --genz-premium-gradient-gold: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  --genz-premium-gradient-purple: linear-gradient(135deg, #7C3AED 0%, #5B21B6 100%);
+  --genz-premium-gradient-teal: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  --genz-premium-gradient-pink: linear-gradient(135deg, #EC4899 0%, #BE185D 100%);
+  --genz-premium-gradient-rainbow: linear-gradient(90deg, #F59E0B, #EC4899, #7C3AED, #3B82F6, #0D9488);
+  --genz-premium-gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.02) 100%);
+
+  /* Shadows */
+  --genz-premium-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --genz-premium-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --genz-premium-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --genz-premium-shadow-glow-gold: 0 0 20px rgba(245, 158, 11, 0.3);
+  --genz-premium-shadow-glow-purple: 0 0 20px rgba(124, 58, 237, 0.3);
+  --genz-premium-shadow-glow-teal: 0 0 20px rgba(13, 148, 136, 0.3);
+  --genz-premium-shadow-glow-pink: 0 0 20px rgba(236, 72, 153, 0.3);
+
+  /* Spacing & Sizing */
+  --genz-premium-radius-sm: 8px;
+  --genz-premium-radius-md: 12px;
+  --genz-premium-radius-lg: 16px;
+  --genz-premium-radius-xl: 24px;
+}
+
+/* ======================================
+   BASE THEME APPLICATION
+   ====================================== */
+
+.theme--genz-premium {
+  background-color: var(--genz-premium-bg);
+  color: var(--genz-premium-text);
+}
+
+.theme--genz-premium * {
+  --primary-color: var(--genz-premium-gold);
+  --secondary-bg-color: var(--genz-premium-surface);
+  --text-color: var(--genz-premium-text);
+}
+
+/* ======================================
+   STREAMLIT APP CONTAINER OVERRIDES
+   ====================================== */
+
+.theme--genz-premium [data-testid="stAppViewContainer"] {
+  background: var(--genz-premium-bg);
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(124, 58, 237, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(13, 148, 136, 0.1) 0%, transparent 50%);
+}
+
+.theme--genz-premium [data-testid="stSidebar"] {
+  background: var(--genz-premium-surface);
+  border-right: 1px solid var(--genz-premium-glass-border);
+  backdrop-filter: blur(10px);
+}
+
+.theme--genz-premium [data-testid="stHeader"] {
+  background: rgba(15, 15, 35, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--genz-premium-glass-border);
+}
+
+/* ======================================
+   COLORFUL HEADING BANDS
+   H1, H2, H3, .section-title, .heading, .func-heading
+   ====================================== */
+
+/* H1 - Gold Premium Band */
+.theme--genz-premium [data-testid="stMarkdown"] h1,
+.theme--genz-premium h1 {
+  background: var(--genz-premium-gradient-gold);
+  color: #0F0F23 !important;
+  padding: 16px 24px;
+  margin: 24px -24px 24px -24px;
+  border-radius: var(--genz-premium-radius-md);
+  box-shadow: var(--genz-premium-shadow-glow-gold);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  text-align: center;
+  position: relative;
+}
+
+.theme--genz-premium [data-testid="stMarkdown"] h1::before,
+.theme--genz-premium h1::before {
+  content: "✨";
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.theme--genz-premium [data-testid="stMarkdown"] h1::after,
+.theme--genz-premium h1::after {
+  content: "✨";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* H2 - Purple Premium Band */
+.theme--genz-premium [data-testid="stMarkdown"] h2,
+.theme--genz-premium h2 {
+  background: var(--genz-premium-gradient-purple);
+  color: #FFFFFF !important;
+  padding: 12px 20px;
+  margin: 20px -16px 20px -16px;
+  border-radius: var(--genz-premium-radius-sm);
+  box-shadow: var(--genz-premium-shadow-glow-purple);
+  font-weight: 600;
+  border-left: 4px solid var(--genz-premium-gold);
+}
+
+/* H3 - Teal Premium Band */
+.theme--genz-premium [data-testid="stMarkdown"] h3,
+.theme--genz-premium h3 {
+  background: var(--genz-premium-gradient-teal);
+  color: #FFFFFF !important;
+  padding: 10px 16px;
+  margin: 16px -12px 16px -12px;
+  border-radius: var(--genz-premium-radius-sm);
+  box-shadow: var(--genz-premium-shadow-glow-teal);
+  font-weight: 600;
+  border-left: 4px solid var(--genz-premium-pink);
+}
+
+/* H4 - Pink Accent */
+.theme--genz-premium [data-testid="stMarkdown"] h4,
+.theme--genz-premium h4 {
+  color: var(--genz-premium-pink) !important;
+  border-bottom: 2px solid var(--genz-premium-pink);
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+
+/* .section-title, .heading, .func-heading - Rainbow Gradient Band */
+.theme--genz-premium .section-title,
+.theme--genz-premium .heading,
+.theme--genz-premium .func-heading {
+  background: var(--genz-premium-gradient-rainbow);
+  background-size: 200% auto;
+  color: #0F0F23 !important;
+  padding: 12px 20px;
+  margin: 16px 0;
+  border-radius: var(--genz-premium-radius-md);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ======================================
+   PREMIUM GLASS CARD STYLES
+   .card, .panel, containers
+   ====================================== */
+
+.theme--genz-premium [data-testid="stContainer"],
+.theme--genz-premium .card,
+.theme--genz-premium .panel {
+  background: var(--genz-premium-gradient-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--genz-premium-glass-border);
+  border-radius: var(--genz-premium-radius-lg);
+  box-shadow: var(--genz-premium-shadow-md);
+  padding: 20px;
+  margin: 12px 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.theme--genz-premium [data-testid="stContainer"]:hover,
+.theme--genz-premium .card:hover,
+.theme--genz-premium .panel:hover {
+  border-color: var(--genz-premium-gold);
+  box-shadow: var(--genz-premium-shadow-lg), var(--genz-premium-shadow-glow-gold);
+  transform: translateY(-2px);
+}
+
+/* Alternate card colors using nth-child */
+.theme--genz-premium [data-testid="stContainer"]:nth-child(4n+1) {
+  border-left: 3px solid var(--genz-premium-gold);
+}
+
+.theme--genz-premium [data-testid="stContainer"]:nth-child(4n+2) {
+  border-left: 3px solid var(--genz-premium-purple);
+}
+
+.theme--genz-premium [data-testid="stContainer"]:nth-child(4n+3) {
+  border-left: 3px solid var(--genz-premium-teal);
+}
+
+.theme--genz-premium [data-testid="stContainer"]:nth-child(4n+4) {
+  border-left: 3px solid var(--genz-premium-pink);
+}
+
+/* ======================================
+   BUTTON STYLING - PREMIUM
+   ====================================== */
+
+.theme--genz-premium button[kind="primary"] {
+  background: var(--genz-premium-gradient-gold) !important;
+  color: #0F0F23 !important;
+  border: none !important;
+  border-radius: var(--genz-premium-radius-md) !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  padding: 12px 24px !important;
+  box-shadow: var(--genz-premium-shadow-sm) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.theme--genz-premium button[kind="primary"]:hover {
+  transform: translateY(-3px) scale(1.02) !important;
+  box-shadow: var(--genz-premium-shadow-md), var(--genz-premium-shadow-glow-gold) !important;
+}
+
+.theme--genz-premium button[kind="primary"]:active {
+  transform: translateY(0) scale(0.98) !important;
+}
+
+.theme--genz-premium button[kind="secondary"] {
+  background: transparent !important;
+  color: var(--genz-premium-text) !important;
+  border: 2px solid var(--genz-premium-purple) !important;
+  border-radius: var(--genz-premium-radius-md) !important;
+  transition: all 0.3s ease !important;
+}
+
+.theme--genz-premium button[kind="secondary"]:hover {
+  background: var(--genz-premium-purple) !important;
+  color: #FFFFFF !important;
+  box-shadow: var(--genz-premium-shadow-glow-purple) !important;
+}
+
+/* ======================================
+   TAB STYLING - PREMIUM
+   ====================================== */
+
+.theme--genz-premium [data-testid="stTabs"] [role="tablist"] {
+  background: var(--genz-premium-surface);
+  border-radius: var(--genz-premium-radius-lg);
+  padding: 8px;
+  gap: 8px;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.theme--genz-premium [data-testid="stTabs"] [role="tablist"] button {
+  color: var(--genz-premium-text-muted);
+  background: transparent;
+  border: none;
+  border-radius: var(--genz-premium-radius-sm);
+  padding: 12px 20px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  flex: 1 1 auto;
+  text-align: center;
+}
+
+.theme--genz-premium [data-testid="stTabs"] [role="tablist"] button:hover {
+  background: var(--genz-premium-glass);
+  color: var(--genz-premium-text);
+}
+
+.theme--genz-premium [data-testid="stTabs"] [role="tablist"] button[aria-selected="true"] {
+  background: var(--genz-premium-gradient-gold);
+  color: #0F0F23;
+  font-weight: 700;
+  box-shadow: var(--genz-premium-shadow-glow-gold);
+}
+
+/* ======================================
+   VISUAL REPOSITIONING WITH CSS
+   Using flex order and grid without changing DOM
+   ====================================== */
+
+/* Reorder sidebar elements visually */
+.theme--genz-premium [data-testid="stSidebar"] > div {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Move language selector to top in sidebar */
+.theme--genz-premium [data-testid="stSidebar"] [data-testid="stSelectbox"]:first-of-type {
+  order: -2;
+  background: var(--genz-premium-gradient-purple);
+  padding: 12px;
+  border-radius: var(--genz-premium-radius-md);
+  margin-bottom: 16px;
+}
+
+/* Premium badge for sidebar branding */
+.theme--genz-premium [data-testid="stSidebar"] [data-testid="stMarkdown"]:first-of-type {
+  order: -1;
+  position: relative;
+}
+
+.theme--genz-premium [data-testid="stSidebar"] [data-testid="stMarkdown"]:first-of-type::after {
+  content: "PREMIUM";
+  display: block;
+  background: var(--genz-premium-gradient-gold);
+  color: #0F0F23;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-top: 8px;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+/* Main content area grid repositioning */
+.theme--genz-premium [data-testid="stTabs"] > div[data-baseweb="tab-panel"] {
+  display: grid;
+  gap: 20px;
+}
+
+/* Alternate row layouts for visual interest */
+.theme--genz-premium [data-testid="stTabs"] > div[data-baseweb="tab-panel"] > div:nth-child(odd) {
+  justify-self: start;
+}
+
+.theme--genz-premium [data-testid="stTabs"] > div[data-baseweb="tab-panel"] > div:nth-child(even) {
+  justify-self: end;
+}
+
+/* ======================================
+   INPUT FIELDS - PREMIUM DARK STYLE
+   ====================================== */
+
+.theme--genz-premium input,
+.theme--genz-premium textarea,
+.theme--genz-premium select {
+  background-color: var(--genz-premium-surface) !important;
+  border: 2px solid var(--genz-premium-glass-border) !important;
+  color: var(--genz-premium-text) !important;
+  border-radius: var(--genz-premium-radius-sm) !important;
+  transition: all 0.3s ease !important;
+  padding: 12px !important;
+}
+
+.theme--genz-premium input:focus,
+.theme--genz-premium textarea:focus,
+.theme--genz-premium select:focus {
+  border-color: var(--genz-premium-gold) !important;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2), var(--genz-premium-shadow-glow-gold) !important;
+  outline: none !important;
+}
+
+.theme--genz-premium input::placeholder,
+.theme--genz-premium textarea::placeholder {
+  color: var(--genz-premium-text-subtle) !important;
+}
+
+/* ======================================
+   ALERT/INFO BOXES - PREMIUM STYLE
+   ====================================== */
+
+.theme--genz-premium [data-testid="stAlert"] {
+  background: var(--genz-premium-glass) !important;
+  backdrop-filter: blur(10px) !important;
+  border-radius: var(--genz-premium-radius-md) !important;
+  border: 1px solid var(--genz-premium-glass-border) !important;
+  border-left: 4px solid var(--genz-premium-gold) !important;
+  color: var(--genz-premium-text) !important;
+}
+
+.theme--genz-premium [data-testid="stAlert"][kind="info"] {
+  border-left-color: var(--genz-premium-blue) !important;
+  box-shadow: var(--genz-premium-shadow-sm), 0 0 15px rgba(59, 130, 246, 0.1) !important;
+}
+
+.theme--genz-premium [data-testid="stAlert"][kind="success"] {
+  border-left-color: var(--genz-premium-green) !important;
+  box-shadow: var(--genz-premium-shadow-sm), 0 0 15px rgba(16, 185, 129, 0.1) !important;
+}
+
+.theme--genz-premium [data-testid="stAlert"][kind="warning"] {
+  border-left-color: var(--genz-premium-gold) !important;
+  box-shadow: var(--genz-premium-shadow-sm), 0 0 15px rgba(245, 158, 11, 0.1) !important;
+}
+
+.theme--genz-premium [data-testid="stAlert"][kind="error"] {
+  border-left-color: var(--genz-premium-pink) !important;
+  box-shadow: var(--genz-premium-shadow-sm), 0 0 15px rgba(236, 72, 153, 0.1) !important;
+}
+
+/* ======================================
+   EXPANDER - PREMIUM ACCORDION STYLE
+   ====================================== */
+
+.theme--genz-premium [data-testid="stExpander"] {
+  background: var(--genz-premium-glass) !important;
+  border: 1px solid var(--genz-premium-glass-border) !important;
+  border-radius: var(--genz-premium-radius-md) !important;
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.theme--genz-premium [data-testid="stExpander"] > div:first-child {
+  background: var(--genz-premium-surface) !important;
+  border-bottom: 1px solid var(--genz-premium-glass-border) !important;
+}
+
+.theme--genz-premium [data-testid="stExpander"] button {
+  color: var(--genz-premium-gold) !important;
+  font-weight: 600 !important;
+}
+
+.theme--genz-premium [data-testid="stExpander"] button:hover {
+  color: var(--genz-premium-text) !important;
+}
+
+/* ======================================
+   METRICS - PREMIUM CARD STYLE
+   ====================================== */
+
+.theme--genz-premium [data-testid="stMetric"] {
+  background: var(--genz-premium-gradient-glass) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid var(--genz-premium-glass-border) !important;
+  border-radius: var(--genz-premium-radius-lg) !important;
+  padding: 20px !important;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.theme--genz-premium [data-testid="stMetric"]:hover {
+  border-color: var(--genz-premium-gold);
+  box-shadow: var(--genz-premium-shadow-glow-gold);
+  transform: scale(1.02);
+}
+
+.theme--genz-premium [data-testid="stMetric"] [data-testid="stMetricLabel"] {
+  color: var(--genz-premium-text-muted) !important;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.75rem;
+}
+
+.theme--genz-premium [data-testid="stMetric"] [data-testid="stMetricValue"] {
+  color: var(--genz-premium-gold) !important;
+  font-weight: 700;
+  font-size: 2rem;
+}
+
+/* ======================================
+   FILE UPLOADER - PREMIUM STYLE
+   ====================================== */
+
+.theme--genz-premium [data-testid="stFileUploader"] {
+  border: 2px dashed var(--genz-premium-purple) !important;
+  border-radius: var(--genz-premium-radius-lg) !important;
+  background: var(--genz-premium-glass) !important;
+  padding: 24px !important;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.theme--genz-premium [data-testid="stFileUploader"]:hover {
+  border-color: var(--genz-premium-gold) !important;
+  background: rgba(245, 158, 11, 0.05) !important;
+  box-shadow: var(--genz-premium-shadow-glow-gold) !important;
+}
+
+/* ======================================
+   CHAT MESSAGES - PREMIUM STYLE
+   ====================================== */
+
+.theme--genz-premium [data-testid="stChatMessage"] {
+  background: var(--genz-premium-glass) !important;
+  backdrop-filter: blur(10px) !important;
+  border-radius: var(--genz-premium-radius-lg) !important;
+  padding: 16px 20px !important;
+  margin: 8px 0 !important;
+  border: 1px solid var(--genz-premium-glass-border) !important;
+}
+
+.theme--genz-premium [data-testid="stChatMessage"][data-testid*="user"] {
+  border-left: 4px solid var(--genz-premium-gold) !important;
+  margin-left: 20px !important;
+}
+
+.theme--genz-premium [data-testid="stChatMessage"][data-testid*="assistant"] {
+  border-left: 4px solid var(--genz-premium-teal) !important;
+  margin-right: 20px !important;
+}
+
+/* ======================================
+   DATAFRAME / TABLE - PREMIUM STYLE
+   ====================================== */
+
+.theme--genz-premium [data-testid="stDataFrame"] {
+  border-radius: var(--genz-premium-radius-lg) !important;
+  overflow: hidden !important;
+  border: 1px solid var(--genz-premium-glass-border) !important;
+}
+
+.theme--genz-premium [data-testid="stDataFrame"] th {
+  background: var(--genz-premium-gradient-purple) !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  padding: 12px 16px !important;
+}
+
+.theme--genz-premium [data-testid="stDataFrame"] td {
+  background: var(--genz-premium-surface) !important;
+  color: var(--genz-premium-text) !important;
+  padding: 10px 16px !important;
+  border-bottom: 1px solid var(--genz-premium-glass-border) !important;
+}
+
+.theme--genz-premium [data-testid="stDataFrame"] tr:hover td {
+  background: rgba(245, 158, 11, 0.1) !important;
+}
+
+/* ======================================
+   SPINNER / LOADING - PREMIUM STYLE
+   ====================================== */
+
+.theme--genz-premium [data-testid="stSpinner"] {
+  color: var(--genz-premium-gold) !important;
+}
+
+.theme--genz-premium [data-testid="stSpinner"]::after {
+  border-color: var(--genz-premium-gold) transparent transparent transparent !important;
+}
+
+/* ======================================
+   CUSTOM SCROLLBAR - PREMIUM DARK
+   ====================================== */
+
+.theme--genz-premium ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.theme--genz-premium ::-webkit-scrollbar-track {
+  background: var(--genz-premium-bg);
+  border-radius: 5px;
+}
+
+.theme--genz-premium ::-webkit-scrollbar-thumb {
+  background: var(--genz-premium-gradient-gold);
+  border-radius: 5px;
+}
+
+.theme--genz-premium ::-webkit-scrollbar-thumb:hover {
+  background: var(--genz-premium-gold);
+}
+
+/* ======================================
+   LINKS - PREMIUM STYLE
+   ====================================== */
+
+.theme--genz-premium a {
+  color: var(--genz-premium-gold) !important;
+  text-decoration: none !important;
+  transition: all 0.3s ease !important;
+  position: relative;
+}
+
+.theme--genz-premium a::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--genz-premium-gradient-gold);
+  transition: width 0.3s ease;
+}
+
+.theme--genz-premium a:hover::after {
+  width: 100%;
+}
+
+/* ======================================
+   DIVIDER / HR - PREMIUM GRADIENT
+   ====================================== */
+
+.theme--genz-premium hr {
+  border: none !important;
+  height: 2px !important;
+  background: var(--genz-premium-gradient-rainbow) !important;
+  margin: 24px 0 !important;
+  border-radius: 2px !important;
+}
+
+/* ======================================
+   CAPTION / MUTED TEXT
+   ====================================== */
+
+.theme--genz-premium [data-testid="stCaption"] {
+  color: var(--genz-premium-text-subtle) !important;
+  font-style: italic;
+}
+
+/* ======================================
+   RESPONSIVE ADJUSTMENTS
+   ====================================== */
+
+@media (max-width: 768px) {
+  .theme--genz-premium [data-testid="stMarkdown"] h1 {
+    padding: 12px 16px;
+    margin: 16px -12px;
+    font-size: 1.5rem;
+  }
+
+  .theme--genz-premium [data-testid="stMarkdown"] h2 {
+    padding: 10px 14px;
+    margin: 14px -10px;
+    font-size: 1.25rem;
+  }
+
+  .theme--genz-premium [data-testid="stMarkdown"] h3 {
+    padding: 8px 12px;
+    margin: 12px -8px;
+    font-size: 1.1rem;
+  }
+
+  .theme--genz-premium [data-testid="stTabs"] [role="tablist"] {
+    flex-direction: column;
+  }
+
+  .theme--genz-premium [data-testid="stTabs"] [role="tablist"] button {
+    width: 100%;
+  }
+}
+
+/* ======================================
+   ANIMATIONS
+   ====================================== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.theme--genz-premium [data-testid="stContainer"] {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: var(--genz-premium-shadow-sm);
+  }
+  50% {
+    box-shadow: var(--genz-premium-shadow-glow-gold);
+  }
+}
+
+.theme--genz-premium button[kind="primary"]:focus {
+  animation: pulse-glow 2s infinite;
+}
+

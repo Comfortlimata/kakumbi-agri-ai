@@ -1,4 +1,4 @@
-# app.py - The Streamlit User Interface for KrishiMitra
+# app.py - The Streamlit User Interface for Kakumbi Agri AI
 
 import streamlit as st
 import requests
@@ -7,8 +7,8 @@ from io import BytesIO
 
 # --- Page Configuration ---
 st.set_page_config(
-    page_title="KrishiMitra - AI Farming Assistant",
-    page_icon="🌾",
+    page_title="Kakumbi Agri AI - AI Farming Assistant for Zambia",
+    page_icon="🇿🇲",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -16,262 +16,189 @@ st.set_page_config(
 # --- Backend API URL ---
 BACKEND_URL = "http://127.0.0.1:8000"
 
-# --- 1. BHASHABUDDY: TRANSLATION DICTIONARY ---
+# --- ZAMBIAN TRANSLATIONS (Professional & Authentic) ---
 translations = {
     "en": {
-        "header": "KrishiMitra",
-        "subheader": "Your AI-powered assistant for smart farming decisions in India.",
-        "bhashabuddy_header": "BhashaBuddy",
+        "header": "🇿🇲 Kakumbi Agri AI",
+        "subheader": "Your AI-powered assistant for smart farming in Zambia 🌽",
+        "bhashabuddy_header": "Language / Mulaka",
         "choose_language": "Choose Language:",
-        "sidebar_info": "Select a language for a fully translated experience.",
+        "sidebar_info": "Select your preferred language for a fully translated experience.",
         "tab_expert_diagnosis": "👩‍⚕️ Expert Diagnosis",
-        "tab_mandi": "📈 Mandi Prices",
+        "tab_mandi": "📈 Market Prices",
         "tab_health": "🌿 Crop Health",
-        "tab_schemes": "📜 Govt. Schemes",
+        "tab_schemes": "📜 Govt. Programs",
         "tab_recommendations": "🌍 Crop Recommendations",
         "expert_header": "🧠 Expert Diagnosis & Productivity Plan",
-        "expert_desc": "Describe your crop's situation to get a detailed action plan from our AI agronomist.",
-        "enter_crop": "1. Enter Your Crop:",
+        "expert_desc": "Describe your crop's situation to get detailed advice from our AI agronomist.",
+        "enter_crop": "1. Select Your Crop:",
         "crop_stage": "2. Select Crop Stage:",
-        "problem_desc": "3. Describe the Problem (e.g., 'yellow spots on lower leaves'):",
+        "problem_desc": "3. Describe the Problem:",
         "goal": "4. What is your primary goal?",
         "get_plan_button": "Generate Expert Plan",
-        "ai_spinner": "🤖 KrishiNet AI is analyzing your situation...",
+        "ai_spinner": "🤖 Kakumbi AI is analyzing your situation...",
         "expert_plan_header": "Your Custom Action Plan:",
-        "listen_plan": "Listen to this Plan",
+        "listen_plan": "🔊 Listen to this Plan",
         "audio_spinner": "Generating audio...",
         "audio_error": "Sorry, could not generate audio.",
+        "audio_fallback_notice": "Audio in English is being played.",
+        "audio_local_unavailable": "Audio in this language is not yet available. Playing English version instead.",
         "chatbot_header": "💬 Quick Chat",
-        "chat_input_placeholder": "Ask a quick question...",
+        "chat_input_placeholder": "Ask a farming question...",
     },
-    "hi": {
-        "header": "कृषि मित्र",
-        "subheader": "भारत में स्मार्ट खेती के फैसलों के लिए आपका एआई-संचालित सहायक।",
-        "bhashabuddy_header": "भाषाबडी",
-        "choose_language": "भाषा चुनें:",
-        "sidebar_info": "पूरी तरह से अनुवादित अनुभव के लिए एक भाषा चुनें।",
-        "tab_expert_diagnosis": "👩‍⚕️ विशेषज्ञ निदान",
-        "tab_mandi": "📈 मंडी कीमतें",
-        "tab_health": "🌿 फसल स्वास्थ्य",
-        "tab_schemes": "📜 सरकारी योजनाएं",
-        "tab_recommendations": "🌍 फसल सिफारिशें",
-        "expert_header": "🧠 विशेषज्ञ निदान और उत्पादकता योजना",
-        "expert_desc": "हमारे एआई कृषि विज्ञानी से विस्तृत कार्य योजना प्राप्त करने के लिए अपनी फसल की स्थिति का वर्णन करें।",
-        "enter_crop": "1. अपनी फसल दर्ज करें:",
-        "crop_stage": "2. फसल की अवस्था चुनें:",
-        "problem_desc": "3. समस्या का वर्णन करें (जैसे, 'निचली पत्तियों पर पीले धब्बे'):",
-        "goal": "4. आपका प्राथमिक लक्ष्य क्या है?",
-        "get_plan_button": "विशेषज्ञ योजना बनाएं",
-        "ai_spinner": "🤖 कृषिनेत्र एआई आपकी स्थिति का विश्लेषण कर रहा है...",
-        "expert_plan_header": "आपकी कस्टम कार्य योजना:",
-        "listen_plan": "इस योजना को सुनें",
-        "audio_spinner": "ऑडियो बना रहा है...",
-        "audio_error": "क्षमा करें, ऑडियो नहीं बन सका।",
-        "chatbot_header": "💬 त्वरित चैट",
-        "chat_input_placeholder": "एक त्वरित प्रश्न पूछें...",
+    "bem": {  # Bemba language - Professional Agricultural Translations
+        "header": "🇿🇲 Kakumbi Agri AI",
+        "subheader": "Icitumbulusha ca Ukulima mu Zambia 🌽",
+        "bhashabuddy_header": "Umulaka / Language",
+        "choose_language": "Salako Umulaka:",
+        "sidebar_info": "Salako umulaka uwikondwelesha kuti upate icitumbulusha ca Kakumbi.",
+        "tab_expert_diagnosis": "👩‍⚕️ Ukubomfya Fyakula",
+        "tab_mandi": "📈 Imtengo sha Misika",
+        "tab_health": "🌿 Ubumi bwa Fyakula",
+        "tab_schemes": "📜 Inshita sha Boma",
+        "tab_recommendations": "🌍 Amalumbe ya Fyakula",
+        "expert_header": "🧠 Ukubomfya Fyakula ndi Mapulani ya Kufuna",
+        "expert_desc": "Landafye icipimo ca fyakula fyenu ukupata amalumbe a Kakumbi AI.",
+        "enter_crop": "1. Salako Fyakula:",
+        "crop_stage": "2. Salako Icipimo ca Fyakula:",
+        "problem_desc": "3. Landafye Icitishe:",
+        "goal": "4. Mwipingile Ukwingafye?",
+        "get_plan_button": "Panga Mapulani",
+        "ai_spinner": "🤖 Kakumbi AI yalelandapo icipimo...",
+        "expert_plan_header": "Imapulani yenu:",
+        "listen_plan": "🔊 Umfweni Imapulani",
+        "audio_spinner": "Tulepanga Umfweni...",
+        "audio_error": "Twapaila ukupanga umfweni.",
+        "audio_fallback_notice": "Umfweni wa Kingelesa ukulipilila.",
+        "audio_local_unavailable": "Umfweni wa Icibemba takakonkele. Tulepilila Umfweni wa Kingelesa.",
+        "chatbot_header": "💬 Ukwipusha Kakumbi",
+        "chat_input_placeholder": "Ipusheni Icepusho ca Ukulima...",
     },
-    "mr": {
-        "header": "कृषीमित्र",
-        "subheader": "भारतातील स्मार्ट शेतीच्या निर्णयांसाठी तुमचा एआय-शक्ती असलेला सहाय्यक.",
-        "bhashabuddy_header": "भाषाबडी",
-        "choose_language": "भाषा निवडा:",
-        "sidebar_info": "पूर्णपणे अनुवादित अनुभवासाठी एक भाषा निवडा.",
-        "tab_expert_diagnosis": "👩‍⚕️ विशेषज्ञ निदान",
-        "tab_mandi": "📈 मंडी भाव",
-        "tab_health": "🌿 पीक आरोग्य",
-        "tab_schemes": "📜 सरकारी योजना",
-        "tab_recommendations": "🌍 पीक शिफारसी",
-        "expert_header": "🧠 विशेषज्ञ निदान आणि उत्पादकता योजना",
-        "expert_desc": "आमच्या एआय कृषीशास्त्रज्ञाकडून तपशीलवार कृती योजना मिळवण्यासाठी तुमच्या पिकाची परिस्थिती सांगा.",
-        "enter_crop": "१. तुमचे पीक प्रविष्ट करा:",
-        "crop_stage": "२. पिकाचा टप्पा निवडा:",
-        "problem_desc": "३. समस्येचे वर्णन करा (उदा. 'खालच्या पानांवर पिवळे डाग'):",
-        "goal": "४. तुमचे प्राथमिक ध्येय काय आहे?",
-        "get_plan_button": "विशेषज्ञ योजना तयार करा",
-        "ai_spinner": "🤖 कृषीनेट एआय तुमच्या परिस्थितीचे विश्लेषण करत आहे...",
-        "expert_plan_header": "तुमची सानुकूल कृती योजना:",
-        "listen_plan": "ही योजना ऐका",
-        "audio_spinner": "ऑडिओ तयार होत आहे...",
-        "audio_error": "क्षमस्व, ऑडिओ तयार करता आला नाही.",
-        "chatbot_header": "💬 त्वरित गप्पा",
-        "chat_input_placeholder": "एक त्वरित प्रश्न विचारा...",
+    "ny": {  # Nyanja/Chichewa - Professional Agricultural Translations
+        "header": "🇿🇲 Kakumbi Agri AI",
+        "subheader": "Chithandizo cha Ulimi mu Zambia 🌽",
+        "bhashabuddy_header": "Chilankhulo / Language",
+        "choose_language": "Sankhani Chilankhulo:",
+        "sidebar_info": "Sankhani chilankhulo chanu kuti mupeze chithandizo cha Kakumbi.",
+        "tab_expert_diagnosis": "👩‍⚕️ Kufufuza Mbewu",
+        "tab_mandi": "📈 Mitengo ya Msika",
+        "tab_health": "🌿 Thanzi la Mbewu",
+        "tab_schemes": "📜 Mapulogalamu a Boma",
+        "tab_recommendations": "🌍 Malangizo a Mbewu",
+        "expert_header": "🧠 Kufufuza Mbewu ndi Mapulani",
+        "expert_desc": "Fotokozani vuto la mbewu zanu kuti mulandire malangizo a Kakumbi AI.",
+        "enter_crop": "1. Sankhani Mbewu:",
+        "crop_stage": "2. Sankhani Gawo la Mbewu:",
+        "problem_desc": "3. Fotokozani Vuto:",
+        "goal": "4. Mukufuna Chiyani?",
+        "get_plan_button": "Pangani Mapulani",
+        "ai_spinner": "🤖 Kakumbi AI ikuyang'ana vuto...",
+        "expert_plan_header": "Mapulani anu:",
+        "listen_plan": "🔊 Mverani Mapulani",
+        "audio_spinner": "Tikupanga Mverani...",
+        "audio_error": "Tinalephera kupanga mverani.",
+        "audio_fallback_notice": "Mverani wa Chingelezi akuyang'ana.",
+        "audio_local_unavailable": "Mverani wa Chinyanja sunapezeka. Tikuyang'ana Mverani wa Chingelezi.",
+        "chatbot_header": "💬 Kufunsa Kakumbi",
+        "chat_input_placeholder": "Funsani Funso la Ulimi...",
     },
-    "gu": {
-        "header": "કૃષિમિત્ર",
-        "subheader": "ભારતમાં સ્માર્ટ ખેતીના નિર્ણયો માટે તમારા એઆઈ-સંચાલિત સહાયક.",
-        "bhashabuddy_header": "ભાષાબડી",
-        "choose_language": "ભાષા પસંદ કરો:",
-        "sidebar_info": "સંપૂર્ણ અનુવાદિત અનુભવ માટે ભાષા પસંદ કરો.",
-        "tab_expert_diagnosis": "👩‍⚕️ નિષ્ણાત નિદાન",
-        "tab_mandi": "📈 મંડીના ભાવ",
-        "tab_health": "🌿 પાકનું આરોગ્ય",
-        "tab_schemes": "📜 સરકારી યોજનાઓ",
-        "tab_recommendations": "🌍 પાકની ભલામણો",
-        "expert_header": "🧠 નિષ્ણાત નિદાન અને ઉત્પાદકતા યોજના",
-        "expert_desc": "અમારા એઆઈ કૃષિવિજ્ઞાની પાસેથી વિગતવાર કાર્ય યોજના મેળવવા માટે તમારા પાકની પરિસ્થિતિનું વર્ણન કરો.",
-        "enter_crop": "૧. તમારો પાક દાખલ કરો:",
-        "crop_stage": "૨. પાકનો તબક્કો પસંદ કરો:",
-        "problem_desc": "૩. સમસ્યાનું વર્ણન કરો (દા.ત., 'નીચલા પાંદડા પર પીળા ડાઘ'):",
-        "goal": "૪. તમારું પ્રાથમિક લક્ષ્ય શું છે?",
-        "get_plan_button": "નિષ્ણાત યોજના બનાવો",
-        "ai_spinner": "🤖 કૃષિનેટ એઆઈ તમારી પરિસ્થિતિનું વિશ્લેષણ કરી રહ્યું છે...",
-        "expert_plan_header": "તમારી કસ્ટમ કાર્ય યોજના:",
-        "listen_plan": "આ યોજના સાંભળો",
-        "audio_spinner": "ઓડિયો જનરેટ કરી રહ્યું છે...",
-        "audio_error": "માફ કરશો, ઓડિયો જનરેટ કરી શકાયો નથી.",
-        "chatbot_header": "💬 ઝડપી ચેટ",
-        "chat_input_placeholder": "એક ઝડપી પ્રશ્ન પૂછો...",
+    "to": {  # Tonga - Professional Agricultural Translations
+        "header": "🇿🇲 Kakumbi Agri AI",
+        "subheader": "Mwali wa Ulimi mu Zambia 🌽",
+        "bhashabuddy_header": "Mulaka / Language",
+        "choose_language": "Palila Mulaka:",
+        "sidebar_info": "Palila mulaka wakho kuti upate chithandizo cha Kakumbi.",
+        "tab_expert_diagnosis": "👩‍⚕️ Kufufuza Mbewu",
+        "tab_mandi": "📈 Mitengo ya Mwao",
+        "tab_health": "🌿 Ubomi bwa Mbewu",
+        "tab_schemes": "📜 Mapulogalamu a Boma",
+        "tab_recommendations": "🌍 Malangizo a Mbewu",
+        "expert_header": "🧠 Kufufuza Mbewu ndi Mapulani",
+        "expert_desc": "Landafye vuto la mbewu yako kuti upate malangizo a Kakumbi AI.",
+        "enter_crop": "1. Palila Mbewu:",
+        "crop_stage": "2. Palila Gawo la Mbewu:",
+        "problem_desc": "3. Landafye Vuto:",
+        "goal": "4. Mwipingile Nini?",
+        "get_plan_button": "Panga Mapulani",
+        "ai_spinner": "🤖 Kakumbi AI ilelandipo vuto...",
+        "expert_plan_header": "Mapulani ako:",
+        "listen_plan": "🔊 Umfweni Mapulani",
+        "audio_spinner": "Lipangile Umfweni...",
+        "audio_error": "Walitilila kupanga umfweni.",
+        "audio_fallback_notice": "Umfweni wa Kingelesa ukulipilila.",
+        "audio_local_unavailable": "Umfweni wa Tonga takakonkele. Tulepilila Umfweni wa Kingelesa.",
+        "chatbot_header": "💬 Kufunsa Kakumbi",
+        "chat_input_placeholder": "Ipushe Potulo la Ulimi...",
     },
-    "bn": {
-        "header": "কৃষিমিত্র",
-        "subheader": "ভারতে স্মার্ট কৃষি সিদ্ধান্তের জন্য আপনার এআই-চালিত সহকারী।",
-        "bhashabuddy_header": "ভাষাসাথী",
-        "choose_language": "ভাষা নির্বাচন করুন:",
-        "sidebar_info": "একটি সম্পূর্ণ অনূদিত অভিজ্ঞতার জন্য একটি ভাষা নির্বাচন করুন।",
-        "tab_expert_diagnosis": "👩‍⚕️ বিশেষজ্ঞ নির্ণয়",
-        "tab_mandi": "📈 মন্ডি দর",
-        "tab_health": "🌿 ফসল স্বাস্থ্য",
-        "tab_schemes": "📜 সরকারি প্রকল্প",
-        "tab_recommendations": "🌍 ফসল সুপারিশ",
-        "expert_header": "🧠 বিশেষজ্ঞ নির্ণয় ও উৎপাদনশীলতা পরিকল্পনা",
-        "expert_desc": "আমাদের এআই কৃষিবিদের কাছ থেকে একটি বিস্তারিত কর্ম পরিকল্পনা পেতে আপনার ফসলের পরিস্থিতি বর্ণনা করুন।",
-        "enter_crop": "১. আপনার ফসল লিখুন:",
-        "crop_stage": "২. ফসলের পর্যায় নির্বাচন করুন:",
-        "problem_desc": "৩. সমস্যা বর্ণনা করুন (যেমন, 'নিচের পাতায় হলুদ দাগ'):",
-        "goal": "৪. আপনার প্রাথমিক লক্ষ্য কি?",
-        "get_plan_button": "বিশেষজ্ঞ পরিকল্পনা তৈরি করুন",
-        "ai_spinner": "🤖 কৃষিনেট এআই আপনার পরিস্থিতি বিশ্লেষণ করছে...",
-        "expert_plan_header": "আপনার কাস্টম কর্ম পরিকল্পনা:",
-        "listen_plan": "এই পরিকল্পনাটি শুনুন",
-        "audio_spinner": "অডিও তৈরি হচ্ছে...",
-        "audio_error": "দুঃখিত, অডিও তৈরি করা যায়নি।",
-        "chatbot_header": "💬 দ্রুত চ্যাট",
-        "chat_input_placeholder": "একটি দ্রুত প্রশ্ন জিজ্ঞাসা করুন...",
-    },
-    "ta": {
-        "header": "கிருஷிமித்ரா",
-        "subheader": "இந்தியாவில் ஸ்மார்ட் விவசாய முடிவுகளுக்கு உங்கள் AI-இயங்கும் உதவியாளர்.",
-        "bhashabuddy_header": "பாஷாபட்டி",
-        "choose_language": "மொழியைத் தேர்ந்தெடுக்கவும்:",
-        "sidebar_info": "முழுமையாக மொழிபெயர்க்கப்பட்ட அனுபவத்திற்கு ஒரு மொழியைத் தேர்ந்தெடுக்கவும்.",
-        "tab_expert_diagnosis": "👩‍⚕️ நிபுணர் கண்டறிதல்",
-        "tab_mandi": "📈 மண்டி விலைகள்",
-        "tab_health": "🌿 பயிர் ஆரோக்கியம்",
-        "tab_schemes": "📜 அரசாங்க திட்டங்கள்",
-        "tab_recommendations": "🌍 பயிர் பரிந்துரைகள்",
-        "expert_header": "🧠 நிபுணர் கண்டறிதல் மற்றும் உற்பத்தித்திறன் திட்டம்",
-        "expert_desc": "எங்கள் AI விவசாய விஞ்ஞானியிடமிருந்து விரிவான செயல் திட்டத்தைப் பெற உங்கள் பயிர் நிலையை விவரிக்கவும்.",
-        "enter_crop": "1. உங்கள் பயிரை உள்ளிடவும்:",
-        "crop_stage": "2. பயிர் நிலையைத் தேர்ந்தெடுக்கவும்:",
-        "problem_desc": "3. சிக்கலை விவரிக்கவும் (எ.கா., 'கீழ் இலைகளில் மஞ்சள் புள்ளிகள்'):",
-        "goal": "4. உங்கள் முதன்மை இலக்கு என்ன?",
-        "get_plan_button": "நிபுணர் திட்டத்தை உருவாக்கவும்",
-        "ai_spinner": "🤖 கிருஷிநெட் AI உங்கள் நிலையை பகுப்பாய்வு செய்கிறது...",
-        "expert_plan_header": "உங்கள் தனிப்பயன் செயல் திட்டம்:",
-        "listen_plan": "இந்தத் திட்டத்தைக் கேட்கவும்",
-        "audio_spinner": "ஆடியோ உருவாக்கப்படுகிறது...",
-        "audio_error": "மன்னிக்கவும், ஆடியோவை உருவாக்க முடியவில்லை.",
-        "chatbot_header": "💬 விரைவான அரட்டை",
-        "chat_input_placeholder": "ஒரு விரைவான கேள்வியைக் கேட்கவும்...",
-    },
-    "te": {
-        "header": "కృషిమిత్ర",
-        "subheader": "భారతదేశంలో స్మార్ట్ వ్యవసాయ నిర్ణయాల కోసం మీ AI-ఆధారిత సహాయకుడు.",
-        "bhashabuddy_header": "భాషాబడ్డీ",
-        "choose_language": "భాషను ఎంచుకోండి:",
-        "sidebar_info": "పూర్తిగా అనువదించబడిన అనుభవం కోసం ఒక భాషను ఎంచుకోండి.",
-        "tab_expert_diagnosis": "👩‍⚕️ నిపుణుల నిర్ధారణ",
-        "tab_mandi": "📈 మండి ధరలు",
-        "tab_health": "🌿 పంట ఆరోగ్యం",
-        "tab_schemes": "📜 ప్రభుత్వ పథకాలు",
-        "tab_recommendations": "🌍 పంట సిఫార్సులు",
-        "expert_header": "🧠 నిపుణుల నిర్ధారణ మరియు ఉత్పాదకత ప్రణాళిక",
-        "expert_desc": "మా AI వ్యవసాయ శాస్త్రవేత్త నుండి వివరణాత్మక కార్యాచరణ ప్రణాళికను పొందడానికి మీ పంట పరిస్థితిని వివరించండి.",
-        "enter_crop": "1. మీ పంటను నమోదు చేయండి:",
-        "crop_stage": "2. పంట దశను ఎంచుకోండి:",
-        "problem_desc": "3. సమస్యను వివరించండి (ఉదా., 'దిగువ ఆకులపై పసుపు మచ్చలు'):",
-        "goal": "4. మీ ప్రాథమిక లక్ష్యం ఏమిటి?",
-        "get_plan_button": "నిపుణుల ప్రణాళికను రూపొందించండి",
-        "ai_spinner": "🤖 కృషిநெட் AI మీ పరిస్థితిని విశ్లేషిస్తోంది...",
-        "expert_plan_header": "మీ కస్టమ్ కార్యాచరణ ప్రణాళిక:",
-        "listen_plan": "ఈ ప్రణాళికను వినండి",
-        "audio_spinner": "ఆడియో సృష్టించబడుతోంది...",
-        "audio_error": "క్షమించండి, ఆడియోను సృష్టించడం సాధ్యం కాలేదు.",
-        "chatbot_header": "💬 త్వరిత చాట్",
-        "chat_input_placeholder": "ఒక శీఘ్ర ప్రశ్న అడగండి...",
-    },
-    "kn": {
-        "header": "ಕೃಷಿಮಿತ್ರ",
-        "subheader": "ಭಾರತದಲ್ಲಿ ಸ್ಮಾರ್ಟ್ ಕೃಷಿ ನಿರ್ಧಾರಗಳಿಗಾಗಿ ನಿಮ್ಮ AI-ಚಾಲಿತ ಸಹಾಯಕ.",
-        "bhashabuddy_header": "ಭಾಷಾಬಡ್ಡಿ",
-        "choose_language": "ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ:",
-        "sidebar_info": "ಸಂಪೂರ್ಣ ಅನುವಾದಿತ ಅನುಭವಕ್ಕಾಗಿ ಒಂದು ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
-        "tab_expert_diagnosis": "👩‍⚕️ ತಜ್ಞರ ರೋಗನಿರ್ಣಯ",
-        "tab_mandi": "📈 ಮಂಡಿ ಬೆಲೆಗಳು",
-        "tab_health": "🌿 ಬೆಳೆ ಆರೋಗ್ಯ",
-        "tab_schemes": "📜 ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು",
-        "tab_recommendations": "🌍 ಬೆಳೆ ಶಿಫಾರಸುಗಳು",
-        "expert_header": "🧠 ತಜ್ಞರ ರೋಗನಿರ್ಣಯ ಮತ್ತು ಉತ್ಪಾದಕತೆ ಯೋಜನೆ",
-        "expert_desc": "ನಮ್ಮ AI ಕೃಷಿ ವಿಜ್ಞಾನಿಯಿಂದ ವಿವರವಾದ ಕ್ರಿಯಾ ಯೋಜನೆಯನ್ನು ಪಡೆಯಲು ನಿಮ್ಮ ಬೆಳೆ ಪರಿಸ್ಥಿತಿಯನ್ನು ವಿವರಿಸಿ.",
-        "enter_crop": "1. ನಿಮ್ಮ ಬೆಳೆಯನ್ನು ನಮೂದಿಸಿ:",
-        "crop_stage": "2. ಬೆಳೆ ಹಂತವನ್ನು ಆಯ್ಕೆಮಾಡಿ:",
-        "problem_desc": "3. ಸಮಸ್ಯೆಯನ್ನು ವಿವರಿಸಿ (ಉದಾ., 'ಕೆಳಗಿನ ಎಲೆಗಳ ಮೇಲೆ ಹಳದಿ ಚುಕ್ಕೆಗಳು'):",
-        "goal": "4. ನಿಮ್ಮ ಪ್ರಾಥಮಿಕ ಗುರಿ ಏನು?",
-        "get_plan_button": "ತಜ್ಞರ ಯೋಜನೆಯನ್ನು ರಚಿಸಿ",
-        "ai_spinner": "🤖 ಕೃಷಿನೆಟ್ AI ನಿಮ್ಮ ಪರಿಸ್ಥಿತಿಯನ್ನು ವಿಶ್ಲೇಷಿಸುತ್ತಿದೆ...",
-        "expert_plan_header": "ನಿಮ್ಮ ಕಸ್ಟಮ್ ಕ್ರಿಯಾ ಯೋಜನೆ:",
-        "listen_plan": "ಈ ಯೋಜನೆಯನ್ನು ಕೇಳಿ",
-        "audio_spinner": "ಆಡಿಯೋ ರಚಿಸಲಾಗುತ್ತಿದೆ...",
-        "audio_error": "ಕ್ಷಮಿಸಿ, ಆಡಿಯೋ ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
-        "chatbot_header": "💬 ತ್ವರಿತ ಚಾಟ್",
-        "chat_input_placeholder": "ಒಂದು ತ್ವರಿತ ಪ್ರಶ್ನೆ ಕೇಳಿ...",
-    },
-    "pa": {
-        "header": "ਕ੍ਰਿਸ਼ੀਮਿੱਤਰ",
-        "subheader": "ਭਾਰਤ ਵਿੱਚ ਸਮਾਰਟ ਖੇਤੀ ਦੇ ਫੈਸਲਿਆਂ ਲਈ ਤੁਹਾਡਾ AI-ਸੰਚਾਲਿਤ ਸਹਾਇਕ।",
-        "bhashabuddy_header": "ਭਾਸ਼ਾਬੱਡੀ",
-        "choose_language": "ਭਾਸ਼ਾ ਚੁਣੋ:",
-        "sidebar_info": "ਪੂਰੀ ਤਰ੍ਹਾਂ ਅਨੁਵਾਦ ਕੀਤੇ ਅਨੁਭਵ ਲਈ ਇੱਕ ਭਾਸ਼ਾ ਚੁਣੋ।",
-        "tab_expert_diagnosis": "👩‍⚕️ ਮਾਹਰ ਨਿਦਾਨ",
-        "tab_mandi": "📈 ਮੰਡੀ ਦੀਆਂ ਕੀਮਤਾਂ",
-        "tab_health": "🌿 ਫਸਲ ਦੀ ਸਿਹਤ",
-        "tab_schemes": "📜 ਸਰਕਾਰੀ ਯੋਜਨਾਵਾਂ",
-        "tab_recommendations": "🌍 ਫਸਲ ਦੀਆਂ ਸਿਫਾਰਸ਼ਾਂ",
-        "expert_header": "🧠 ਮਾਹਰ ਨਿਦਾਨ ਅਤੇ ਉਤਪਾਦਕਤਾ ਯੋਜਨਾ",
-        "expert_desc": "ਸਾਡੇ AI ਖੇਤੀ ਵਿਗਿਆਨੀ ਤੋਂ ਵਿਸਤ੍ਰਿਤ ਕਾਰਜ ਯੋਜਨਾ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ ਆਪਣੀ ਫਸਲ ਦੀ ਸਥਿਤੀ ਦਾ ਵਰਣਨ ਕਰੋ।",
-        "enter_crop": "1. ਆਪਣੀ ਫਸਲ ਦਾਖਲ ਕਰੋ:",
-        "crop_stage": "2. ਫਸਲ ਦਾ ਪੜਾਅ ਚੁਣੋ:",
-        "problem_desc": "3. ਸਮੱਸਿਆ ਦਾ ਵਰਣਨ ਕਰੋ (ਜਿਵੇਂ, 'ਹੇਠਲੇ ਪੱਤਿਆਂ 'ਤੇ ਪੀਲੇ ਧੱਬੇ'):",
-        "goal": "4. ਤੁਹਾਡਾ ਮੁੱਖ ਟੀਚਾ ਕੀ ਹੈ?",
-        "get_plan_button": "ਮਾਹਰ ਯੋਜਨਾ ਬਣਾਓ",
-        "ai_spinner": "🤖 ਕ੍ਰਿਸ਼ੀਨੈੱਟ AI ਤੁਹਾਡੀ ਸਥਿਤੀ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰ ਰਿਹਾ ਹੈ...",
-        "expert_plan_header": "ਤੁਹਾਡੀ ਕਸਟਮ ਕਾਰਜ ਯੋਜਨਾ:",
-        "listen_plan": "ਇਸ ਯੋਜਨਾ ਨੂੰ ਸੁਣੋ",
-        "audio_spinner": "ਆਡੀਓ ਬਣਾਇਆ ਜਾ ਰਿਹਾ ਹੈ...",
-        "audio_error": "ਮਾਫ ਕਰਨਾ, ਆਡੀਓ ਨਹੀਂ ਬਣਾਇਆ ਜਾ ਸਕਿਆ।",
-        "chatbot_header": "💬 ਤੁਰੰਤ ਗੱਲਬਾਤ",
-        "chat_input_placeholder": "ਇੱਕ ਤੁਰੰਤ ਸਵਾਲ ਪੁੱਛੋ...",
+    "lo": {  # Lozi - Professional Agricultural Translations
+        "header": "🇿🇲 Kakumbi Agri AI",
+        "subheader": "Musole wa Lilimo mu Zambia 🌽",
+        "bhashabuddy_header": "Sinene / Language",
+        "choose_language": "Lute Sinene:",
+        "sidebar_info": "Lute sinene sa gago kuti upate musole wa Kakumbi.",
+        "tab_expert_diagnosis": "👩‍⚕️ Kufufuzana Lusembu",
+        "tab_mandi": "📈 Mazulo a Muano",
+        "tab_health": "🌿 Mahlo a Lusembu",
+        "tab_schemes": "📜 Mapulogalamu a Mulao",
+        "tab_recommendations": "🌍 Malangizo a Lusembu",
+        "expert_header": "🧠 Kufufuzana Lusembu ndi Mapulani",
+        "expert_desc": "Bukazela muprublem wa lusembu lako kuti upate malangizo a Kakumbi AI.",
+        "enter_crop": "1. Lute Lusembu:",
+        "crop_stage": "2. Lute Nako la Lusembu:",
+        "problem_desc": "3. Bukazela Muprublem:",
+        "goal": "4. Muka Bushaka Kini?",
+        "get_plan_button": "Lumela Mapulani",
+        "ai_spinner": "🤖 Kakumbi AI ibukazela muprublem...",
+        "expert_plan_header": "Mapulani ako:",
+        "listen_plan": "🔊 Lumele Mapulani",
+        "audio_spinner": "Kiti Kuumela...",
+        "audio_error": "Kaluselo kupanga umfweni.",
+        "audio_fallback_notice": "Umfweni wa Kingelesa ukulipilila.",
+        "audio_local_unavailable": "Umfweni wa Lozi takakonkele. Tulepilila Umfweni wa Kingelesa.",
+        "chatbot_header": "💬 Kopelo Kakumbi",
+        "chat_input_placeholder": "Kopele Potulo la Lilimo...",
     }
-    
 }
 
-# --- UI Components ---
+# --- Initialize session state for language ---
+if "selected_language_code" not in st.session_state:
+    st.session_state.selected_language_code = "en"
 
+# --- UI Components ---
 with st.sidebar:
-    st.header("BhashaBuddy (भाषाबडी)")
-    # --- EXPANDED LANGUAGE OPTIONS ---
+    st.header("🇿🇲 Language / Mulaka")
+
+    # --- ZAMBIAN LANGUAGE OPTIONS (All 5 Languages) ---
     language_options = {
-        "English": "en", "हिन्दी (Hindi)": "hi", "বাংলা (Bengali)": "bn",
-        "తెలుగు (Telugu)": "te", "मराठी (Marathi)": "mr", "தமிழ் (Tamil)": "ta",
-        "ગુજરાતી (Gujarati)": "gu", "ಕನ್ನಡ (Kannada)": "kn", "ਪੰਜਾਬੀ (Punjabi)": "pa"
+        "🇬🇧 English": "en",
+        "🇿🇲 Bemba (iciBemba)": "bem",
+        "🇿🇲 Nyanja (Chichewa)": "ny",
+        "🇿🇲 Tonga": "to",
+        "🇿🇲 Lozi": "lo"
     }
-    selected_language_name = st.selectbox("Choose Language:", list(language_options.keys()))
-    selected_language_code = language_options.get(selected_language_name, "en")
-    t = translations.get(selected_language_code, translations["en"])
+    
+    selected_language_name = st.selectbox(
+        "Choose Language:",
+        list(language_options.keys()),
+        index=list(language_options.values()).index(st.session_state.selected_language_code)
+    )
+    st.session_state.selected_language_code = language_options.get(selected_language_name, "en")
+    t = translations.get(st.session_state.selected_language_code, translations["en"])
+
     st.markdown("---")
     st.info(t["sidebar_info"])
 
-st.title(f"🌾 {t['header']}")
+    # Zambian branding
+    st.markdown("### 🌽 Kakumbi Agri AI")
+    st.caption("Powered by Groq AI")
+    st.caption("For Zambian Farmers")
+    st.markdown("---")
+    st.markdown("**Main Crops:** Maize, Tobacco, Cotton, Cassava, Groundnuts")
+    st.markdown("**Seasons:**")
+    st.markdown("🌧️ Rainy: Nov-Apr")
+    st.markdown("☀️ Dry: May-Oct")
+
+st.title(f"{t['header']}")
 st.markdown(f"#### {t['subheader']}")
 
 # --- Main Content Area using Tabs ---
@@ -285,11 +212,48 @@ with tab1:
             st.header(t["expert_header"])
             st.markdown(t["expert_desc"])
 
-            expert_crop = st.text_input(t["enter_crop"], "Tomato")
-            crop_stages = ["Sowing", "Vegetative Growth", "Flowering", "Harvesting"]
+            # Zambian crop dropdown
+            zambian_crops = [
+                "Maize", "Tobacco", "Cotton", "Cassava",
+                "Sweet Potato", "Groundnuts", "Soybean",
+                "Wheat", "Beans", "Cowpeas", "Sunflower",
+                "Sorghum", "Millet", "Rice"
+            ]
+            expert_crop = st.selectbox(
+                t["enter_crop"],
+                zambian_crops,
+                index=0  # Default to Maize
+            )
+
+            # Crop stages suitable for Zambian agriculture
+            crop_stages = [
+                "Land Preparation",
+                "Sowing/Planting",
+                "Germination",
+                "Vegetative Growth",
+                "Flowering/Tasseling",
+                "Grain Filling/Pod Development",
+                "Maturity",
+                "Harvesting",
+                "Post-Harvest Storage"
+            ]
             expert_stage = st.selectbox(t["crop_stage"], crop_stages)
-            expert_problem = st.text_area(t["problem_desc"], "Yellow spots with brown edges on lower leaves.")
-            goals = ["Increase Yield", "Improve Quality", "Reduce Costs", "Control Pests"]
+
+            expert_problem = st.text_area(
+                t["problem_desc"],
+                "Example: Yellow spots on lower leaves with brown edges, or leaves being eaten"
+            )
+
+            # Goals relevant to Zambian farmers
+            goals = [
+                "Increase Yield",
+                "Improve Quality",
+                "Reduce Costs",
+                "Control Pests/Diseases",
+                "Drought Management",
+                "Soil Improvement",
+                "Better Market Price"
+            ]
             expert_goal = st.selectbox(t["goal"], goals)
 
             if st.button(t["get_plan_button"], use_container_width=True, type="primary"):
@@ -297,7 +261,7 @@ with tab1:
                 payload = {
                     "crop": expert_crop, "crop_stage": expert_stage,
                     "problem_description": expert_problem, "goal": expert_goal,
-                    "lang": selected_language_code
+                    "lang": st.session_state.selected_language_code
                 }
                 try:
                     with st.spinner(t["ai_spinner"]):
@@ -308,15 +272,45 @@ with tab1:
                         expert_plan_text = data.get("expert_plan", "No plan generated.")
                         st.markdown(expert_plan_text)
 
-                        # --- RE-INTEGRATED AUDIO ADVICE ---
+                        # --- RE-INTEGRATED AUDIO ADVICE WITH SMART FALLBACK ---
                         if expert_plan_text:
                             st.markdown("---")
                             st.subheader(t["listen_plan"])
                             with st.spinner(t["audio_spinner"]):
-                                tts_params = {"text": expert_plan_text, "lang": selected_language_code}
+                                # Try to generate audio in the selected language
+                                tts_params = {"text": expert_plan_text, "lang": st.session_state.selected_language_code}
                                 audio_response = requests.get(f"{BACKEND_URL}/api/v1/generate_audio", params=tts_params)
+                                
                                 if audio_response.status_code == 200:
-                                    st.audio(BytesIO(audio_response.content), format='audio/mpeg')
+                                    # Check if response is audio or error JSON
+                                    try:
+                                        error_data = audio_response.json()
+                                        # If we get JSON, it's an error response
+                                        if "error" in error_data and not error_data.get("success", True):
+                                            # Language not supported - show notification and fallback to English
+                                            st.warning(t["audio_local_unavailable"])
+                                            
+                                            # Generate English audio as fallback
+                                            fallback_params = {"text": expert_plan_text, "lang": "en"}
+                                            fallback_response = requests.get(f"{BACKEND_URL}/api/v1/generate_audio", params=fallback_params)
+                                            
+                                            if fallback_response.status_code == 200:
+                                                try:
+                                                    fallback_error = fallback_response.json()
+                                                    if "error" in fallback_error:
+                                                        st.error(t["audio_error"])
+                                                    else:
+                                                        st.audio(BytesIO(fallback_response.content), format='audio/mpeg')
+                                                except:
+                                                    st.audio(BytesIO(fallback_response.content), format='audio/mpeg')
+                                            else:
+                                                st.error(t["audio_error"])
+                                        else:
+                                            # Valid audio response
+                                            st.audio(BytesIO(audio_response.content), format='audio/mpeg')
+                                    except:
+                                        # Not JSON, so it's audio - play it
+                                        st.audio(BytesIO(audio_response.content), format='audio/mpeg')
                                 else:
                                     st.error(t["audio_error"])
 
@@ -327,8 +321,247 @@ with tab1:
         with st.container(border=True):
             st.header(t["chatbot_header"])
             if prompt := st.chat_input(t["chat_input_placeholder"]):
-                 with st.chat_message("user"):
+                with st.chat_message("user"):
                     st.markdown(prompt)
-                 with st.chat_message("assistant"):
-                    response = requests.post(f"{BACKEND_URL}/api/v1/chatbot", json={"user_message": prompt, "language": selected_language_code})
+                with st.chat_message("assistant"):
+                    response = requests.post(f"{BACKEND_URL}/api/v1/chatbot", json={"user_message": prompt, "language": st.session_state.selected_language_code})
                     st.markdown(response.json().get("response", "..."))
+
+# --- Tab 2: Market Prices (Mandi) ---
+with tab2:
+    st.header(t["tab_mandi"])
+    col1, col2 = st.columns(2)
+
+    with col1:
+        zambian_commodities = ["Maize", "Tobacco", "Cotton", "Cassava", "Groundnuts", "Soybean", "Wheat"]
+        selected_commodity = st.selectbox("Select Commodity:", zambian_commodities, key="commodity_select")
+
+    with col2:
+        zambian_states = ["Lusaka", "Copperbelt", "Eastern", "Northern", "Southern", "Western", "Central", "North Western", "Muchinga"]
+        selected_state = st.selectbox("Select Region:", zambian_states, key="state_select")
+
+    if st.button("Get Market Prices", use_container_width=True, type="primary", key="mandi_btn"):
+        try:
+            with st.spinner("📊 Fetching market prices..."):
+                response = requests.get(
+                    f"{BACKEND_URL}/api/v1/mandi_prices",
+                    params={"state": selected_state, "commodity": selected_commodity},
+                    timeout=10
+                )
+                response.raise_for_status()
+                prices_data = response.json()
+
+                if prices_data:
+                    st.subheader(f"💰 {selected_commodity} Prices in {selected_state}")
+
+                    if isinstance(prices_data, dict):
+                        # Display as formatted information with proper type handling
+                        for key, value in prices_data.items():
+                            if isinstance(value, (int, float)):
+                                # Display numeric values as metrics
+                                st.metric(label=key.replace("_", " ").title(), value=value)
+                            elif isinstance(value, list):
+                                # Display lists as formatted text
+                                st.write(f"**{key.replace('_', ' ').title()}:**")
+                                for item in value:
+                                    st.write(f"  • {item}")
+                            else:
+                                # Display other values as text
+                                st.write(f"**{key.replace('_', ' ').title()}:** {value}")
+                    elif isinstance(prices_data, list):
+                        # If it's a list, display as dataframe
+                        st.dataframe(prices_data)
+                    else:
+                        # Display raw data
+                        st.write(prices_data)
+                else:
+                    st.warning(f"No market data available for {selected_commodity} in {selected_state}")
+        except requests.exceptions.RequestException as e:
+            st.error(f"Failed to fetch market prices: {e}")
+
+# --- Tab 3: Crop Health ---
+with tab3:
+    st.header(t["tab_health"])
+    st.markdown("### 🔍 Monitor Your Crop Health")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.subheader("📸 Disease Detection")
+        uploaded_file = st.file_uploader("Upload a photo of your crop leaf:", type=["jpg", "jpeg", "png"], key="health_uploader")
+
+        if uploaded_file is not None and st.button("Analyze Leaf Health", use_container_width=True, type="primary", key="detect_disease_btn"):
+            try:
+                with st.spinner("🔬 Analyzing leaf image..."):
+                    files = {"image": (uploaded_file.name, uploaded_file.getvalue(), uploaded_file.type)}
+                    response = requests.post(
+                        f"{BACKEND_URL}/api/v1/detect_disease",
+                        files=files,
+                        timeout=30
+                    )
+                    response.raise_for_status()
+                    disease_result = response.json()
+
+                    st.success("Analysis Complete!")
+                    st.subheader("🦠 Disease Detection Results")
+
+                    if isinstance(disease_result, dict):
+                        for key, value in disease_result.items():
+                            st.write(f"**{key}:** {value}")
+                    else:
+                        st.write(disease_result)
+            except requests.exceptions.RequestException as e:
+                st.error(f"Failed to analyze image: {e}")
+
+    with col2:
+        st.subheader("📋 Crop Health Tips")
+        health_tips = {
+            "Maize": [
+                "🌽 Check for fall armyworm on tassels",
+                "💧 Ensure consistent watering during grain filling",
+                "🍃 Look for nitrogen deficiency (yellowing lower leaves)",
+                "🔍 Monitor for leaf spot diseases in humid conditions"
+            ],
+            "Tobacco": [
+                "🚭 Monitor for blue mold and black shank",
+                "📏 Maintain optimal spacing for air circulation",
+                "💨 Ensure good drainage to prevent diseases",
+                "🌡️ Monitor temperature fluctuations"
+            ],
+            "Cotton": [
+                "🐛 Scout for bollworms and spider mites",
+                "🌿 Maintain soil moisture consistency",
+                "🧴 Apply preventive fungicides in humid seasons",
+                "📊 Monitor boll maturity for optimal picking"
+            ],
+            "Cassava": [
+                "🦠 Watch for cassava brown streak virus",
+                "🐛 Monitor for mealybugs and scale insects",
+                "🌊 Ensure good drainage to prevent root rot",
+                "📍 Select disease-free planting material"
+            ]
+        }
+
+        selected_crop_health = st.selectbox("Select Crop for Tips:", list(health_tips.keys()), key="health_crop_select")
+
+        st.info(f"**{selected_crop_health} Health Monitoring Tips:**")
+        for tip in health_tips.get(selected_crop_health, []):
+            st.markdown(f"• {tip}")
+
+# --- Tab 4: Government Programs ---
+with tab4:
+    st.header(t["tab_schemes"])
+    st.markdown("### 📋 Government Agricultural Programs & Schemes")
+
+    col1, col2 = st.columns([1, 1])
+
+    with col1:
+        farmer_gender = st.selectbox("Your Gender:", ["Male", "Female", "Prefer not to say"], key="scheme_gender")
+        land_size = st.number_input("Land Holding (acres):", min_value=0.1, value=5.0, key="scheme_land")
+
+    with col2:
+        is_loanee = st.checkbox("Are you currently a loanee?", key="scheme_loanee")
+        selected_region = st.selectbox("Select Your Region:", zambian_states, key="scheme_state")
+
+    if st.button("View Available Programs", use_container_width=True, type="primary", key="scheme_btn"):
+        try:
+            with st.spinner("📚 Fetching government programs..."):
+                payload = {
+                    "profile": {
+                        "gender": farmer_gender,
+                        "land_holding_acres": land_size,
+                        "is_loanee": is_loanee
+                    },
+                    "state": selected_region,
+                    "lang": st.session_state.selected_language_code
+                }
+
+                response = requests.post(
+                    f"{BACKEND_URL}/api/v1/govt_schemes",
+                    json=payload,
+                    timeout=15
+                )
+                response.raise_for_status()
+                schemes_data = response.json()
+
+                st.success("Programs Found!")
+
+                if isinstance(schemes_data, dict):
+                    if "schemes" in schemes_data:
+                        schemes_list = schemes_data["schemes"]
+                        if schemes_list:
+                            st.info(f"ℹ️ Found {len(schemes_list)} agricultural programs available in Zambia")
+                            for i, scheme in enumerate(schemes_list, 1):
+                                with st.expander(f"📌 {scheme.get('name', f'Program {i}')}"):
+                                    col1, col2 = st.columns(2)
+                                    with col1:
+                                        st.write(f"**Description:** {scheme.get('description', 'N/A')}")
+                                        st.write(f"**Category:** {scheme.get('category', 'General').replace('_', ' ').title()}")
+                                    with col2:
+                                        st.write(f"**Eligibility:** {scheme.get('eligibility_criteria', {}).get('description', 'Check with local office')}")
+
+                                    st.markdown("---")
+                                    st.write(f"**Benefits:** {scheme.get('benefits', 'N/A')}")
+
+                                    if scheme.get('contact') or scheme.get('phone'):
+                                        st.markdown("**Contact Information:**")
+                                        if scheme.get('contact'):
+                                            st.write(f"📍 {scheme.get('contact')}")
+                                        if scheme.get('phone'):
+                                            st.write(f"📞 {scheme.get('phone')}")
+                        else:
+                            st.info("No programs found for your profile. Please check with your local agricultural office.")
+                    else:
+                        st.write(schemes_data)
+                else:
+                    st.write(schemes_data)
+        except requests.exceptions.RequestException as e:
+            st.error(f"Failed to fetch programs: {e}")
+
+# --- Tab 5: Crop Recommendations ---
+with tab5:
+    st.header(t["tab_recommendations"])
+    st.markdown("### 🌍 Recommended Crops for Your Region")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        rec_district = st.text_input("Enter Your District/City:", value="Lusaka", key="rec_city")
+
+    with col2:
+        rec_region = st.selectbox("Select Your Region:", zambian_states, key="rec_state")
+
+    if st.button("Get Crop Recommendations", use_container_width=True, type="primary", key="rec_btn"):
+        try:
+            with st.spinner("🌱 Analyzing agro-climatic zone..."):
+                response = requests.get(
+                    f"{BACKEND_URL}/api/v1/crop_recommendation",
+                    params={"city": rec_district, "state": rec_region},
+                    timeout=10
+                )
+                response.raise_for_status()
+                rec_data = response.json()
+
+                st.success("Recommendations Ready!")
+
+                if "location" in rec_data:
+                    location = rec_data["location"]
+                    st.subheader(f"📍 {location.get('city', rec_district)}, {location.get('state', rec_region)}")
+                    st.write(f"**Agro-climatic Zone:** {location.get('agro_climatic_zone', 'N/A')}")
+
+                if "recommended_crops" in rec_data:
+                    crops = rec_data["recommended_crops"]
+                    st.subheader("🌽 Recommended Crops")
+
+                    if isinstance(crops, list):
+                        cols = st.columns(len(crops) if len(crops) <= 3 else 3)
+                        for i, crop in enumerate(crops[:6]):
+                            with cols[i % 3]:
+                                st.info(f"✅ {crop}")
+                    else:
+                        for crop in crops:
+                            st.write(f"✅ {crop}")
+                else:
+                    st.info(rec_data)
+        except requests.exceptions.RequestException as e:
+            st.error(f"Failed to fetch recommendations: {e}")

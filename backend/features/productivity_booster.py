@@ -1,60 +1,93 @@
 # backend/features/productivity_booster.py
 
 import json
-import requests
+from groq import Groq
 from backend import config
+
+# Initialize Groq client
+groq_client = Groq(api_key=config.GROQ_API_KEY)
 
 async def generate_expert_advice(crop: str, crop_stage: str, problem_description: str, goal: str, lang: str = 'en'):
     """
-    Generates an expert, multi-part advisory plan using an advanced AI prompt.
+    Generates expert agricultural advice using Groq AI
+    Customized for Zambian farming conditions
     """
-    # --- Advanced Prompt Engineering ---
+
+    # --- ZAMBIAN AGRICULTURE PROMPT ---
     prompt = f"""
-    You are 'KrishiNet', a world-class AI agronomist. Your task is to provide a detailed, actionable plan for a farmer based on their specific situation.
-
-    **CRITICAL INSTRUCTION: You MUST generate your entire response in the language with the code '{lang}'.**
-
+    You are 'Kakumbi Agri AI Expert', a world-class agronomist specializing in Zambian agriculture.
+    
+    **CRITICAL: Respond entirely in language code '{lang}'**
+    
     **Farmer's Situation:**
     - Crop: {crop}
-    - Current Crop Stage: {crop_stage}
-    - Problem Description: "{problem_description}"
+    - Current Growth Stage: {crop_stage}
+    - Observed Problem: "{problem_description}"
     - Farmer's Goal: {goal}
-
+    - Location: Zambia
+    
     **Your Task:**
-    Generate a structured response with the following four sections, in this exact order:
-
-    1.  **Disease/Problem Diagnosis:**
-        - Based on the problem description, what is the most likely disease, pest, or deficiency?
-        - State your confidence level (e.g., "Likely," "Possibly").
-
-    2.  **Organic Solutions:**
-        - Provide 2-3 specific, actionable organic remedies.
-        - Example: "Prepare a neem oil solution (10ml per liter of water) and spray on the affected leaves in the evening."
-
-    3.  **Chemical Solutions (Pesticides/Fungicides):**
-        - Recommend 1-2 specific chemical compounds (e.g., "Mancozeb," "Imidacloprid").
-        - **IMPORTANT:** Include a strong warning to check the product label for correct dosage and safety precautions.
-
-    4.  **Productivity Boosters:**
-        - Provide 1-2 tips directly related to the farmer's goal ('{goal}') for this specific '{crop}' at its current '{crop_stage}'.
-        - Example for 'Increase Yield': "At the flowering stage, consider a foliar spray of a balanced NPK fertilizer (like 19-19-19) to boost fruit development."
-
-    Format the entire output clearly. Use emojis.
+    Provide a comprehensive 4-part response:
+    
+    1️⃣ **DIAGNOSIS:**
+       - Identify the most likely disease, pest, or deficiency
+       - State confidence level (e.g., "Highly Likely", "Possible", "Needs Lab Test")
+       - Explain visible symptoms and what they indicate
+    
+    2️⃣ **ORGANIC SOLUTIONS:**
+       - Provide 2-3 specific organic/natural remedies available in Zambia
+       - Include exact measurements and application methods
+       - Example: "Mix 50ml neem oil with 10L water, spray at dawn, repeat weekly"
+       - Mention local alternatives (e.g., ash, chili spray, intercropping)
+    
+    3️⃣ **CHEMICAL SOLUTIONS:**
+       - Recommend 1-2 specific products available in Zambian agro-dealers
+       - Include active ingredients (e.g., "Lambda-cyhalothrin 5% EC")
+       - Provide dosage: "20ml per 20L water"
+       - ⚠️ WARNING: "Always read product label, use protective gear, observe PHI (Pre-Harvest Interval)"
+       - Mention approximate cost in Kwacha (K) if known
+       - Reference local suppliers: ZamSeed, Omnia, Yara stores
+    
+    4️⃣ **PRODUCTIVITY TIPS (Goal: {goal}):**
+       - Provide 2-3 actionable tips for '{crop}' at '{crop_stage}'
+       - Focus on achieving: {goal}
+       - Consider Zambian climate (Rainy: {config.RAINY_SEASON}, Dry: {config.DRY_SEASON})
+       - Include timing and specific actions
+       - Example: "During flowering, apply foliar feed (NPK 20:20:20) at approximately K85/kg"
+    
+    **Zambian Context:**
+    - Main crops: {', '.join(config.ZAMBIAN_CROPS[:7])}
+    - Use local measurements (hectares, kilograms, liters)
+    - Reference Zambian seasons and weather patterns
+    - Price estimates in Zambian Kwacha (K)
+    - Common pests: Fall Armyworm, aphids, cutworms
+    - Common diseases: Maize streak virus, leaf blight, rust
+    
+    Format clearly with emojis. Be specific and practical.
     """
 
-    api_key = config.GEMINI_API_KEY 
-    api_url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={api_key}"
-    payload = {"contents": [{"role": "user", "parts": [{"text": prompt}]}]}
-
     try:
-        response = requests.post(api_url, json=payload, headers={'Content-Type': 'application/json'}, timeout=45)
-        response.raise_for_status()
-        result = response.json()
-        
-        ai_plan = result['candidates'][0]['content']['parts'][0]['text'] if 'candidates' in result else "Could not generate an expert plan."
+        response = groq_client.chat.completions.create(
+            model=config.AI_MODEL,
+            messages=[{"role": "user", "content": prompt}],
+            temperature=0.6,  # Lower for more consistent advice
+            max_tokens=2000,
+            top_p=0.85
+        )
 
-    except requests.exceptions.RequestException as e:
+        expert_plan = response.choices[0].message.content
+
+        return {
+            "expert_plan": expert_plan,
+            "status": "success",
+            "model_used": config.AI_MODEL
+        }
+
+    except Exception as e:
         print(f"Expert AI Error: {e}")
-        ai_plan = "Could not connect to the expert AI service."
+        return {
+            "expert_plan": f"⚠️ Unable to generate advice at this time.\n\nError: {str(e)}\n\nPlease check your internet connection and Groq API key configuration.",
+            "status": "error",
+            "error": str(e)
+        }
 
-    return {"expert_plan": ai_plan.strip()}

@@ -1,0 +1,12 @@
+{
+  "app": {
+    "header": "🇿🇲 Kakumbi Agri AI",
+    "subheader": "Mwali wa Ulimi mu Zambia 🌽",
+    "chooseLanguage": "Palila Mulaka:",
+    "sidebarInfo": "Palila mulaka wakho kuti upate chithandizo cha Kakumbi."
+  },
+  "tabs": {
+    "expertDiagnosis": "👩‍⚕️ Kufufuza Mbewu",
+    "marketPrices": "📈 Mitengo ya Mwao"
+  }
+}

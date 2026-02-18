@@ -1,0 +1,19 @@
+# Streamlit Gen-Z Theme Configuration
+# A Gen-Z-friendly, simple, non-invasive theme with soft colors and gentle gradients
+# 
+# To use this theme, copy the [theme] section to .streamlit/config.toml
+# or set environment variable: STREAMLIT_THEME_BASE=light
+
+[theme]
+# Gen-Z Palette: Soft, friendly, accessible colors with improved contrast
+primaryColor = "#8B5CF6"          # Deeper lavender - primary action color
+backgroundColor = "#FFF7F3"       # Soft cream - main background
+secondaryBackgroundColor = "#F5F0FF"  # Light lavender - secondary surfaces
+textColor = "#0F172A"             # Dark slate - main text (WCAG AA compliant)
+font = "sans serif"
+
+[client]
+showErrorDetails = true
+
+[logger]
+level = "info"

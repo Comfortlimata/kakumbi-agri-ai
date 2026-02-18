@@ -1,62 +1,99 @@
 # backend/features/agri_advisor.py
 
 import json
-import requests
+from groq import Groq
 from backend.features import weather
 from backend.features import location_info
-from backend.features import rule_engine # Will use the new stage-aware version
+from backend.features import rule_engine
 from backend import config
+
+# Initialize Groq client
+groq_client = Groq(api_key=config.GROQ_API_KEY)
 
 async def generate_agri_advice(city: str, state: str, crop: str, crop_stage: str, lang: str = 'en'):
     """
-    Generates farming advice that is now aware of the crop's growth stage.
+    Generates farming advice based on weather and crop stage
+    Customized for Zambian conditions
     """
+
+    # Get agro-climatic zone (will work globally)
     agro_climatic_zone = location_info.get_agro_climatic_zone_name(city, state)
+
+    # Get weather data for the city
     weather_data = weather.get_weather_data(city, state)
     if "error" in weather_data:
         return {"error": "Could not fetch weather data to generate advice."}
 
-    # Call the upgraded rule engine with the crop_stage
+    # Get rule-based advice
     rule_based_advice = rule_engine.generate_rule_based_advice(weather_data, crop, crop_stage)
 
-    # --- Upgraded Prompt Engineering with Crop Stage ---
+    # Extract weather info
+    temp = weather_data.get("temperature", "N/A")
+    conditions = weather_data.get("description", "N/A")
+    humidity = weather_data.get("humidity", "N/A")
+
+    # --- ZAMBIAN AGRICULTURE PROMPT ---
     prompt = f"""
-    You are an expert AI agronomist for Indian farmers. Your task is to convert structured advice into a simple, conversational summary and add productivity tips.
-
-    CRITICAL INSTRUCTION: You MUST generate your entire response in the language with the code '{lang}'.
-
-    **Context:**
-    - Location: {city}, {state}, India
-    - Agro-Climatic Zone (ACZ): {agro_climatic_zone}
-    - Farmer's Crop: {crop}
-    - Current Crop Stage: {crop_stage}
-    - Current Weather: {json.dumps(weather_data)}
-    - Structured Advice Points: {json.dumps(rule_based_advice)}
-
-    **Instructions:**
-    1.  Summarize the most critical advice from the structured points in simple, bullet-point format.
-    2.  After the summary, add a new section called 'Productivity Tips'.
-    3.  In the 'Productivity Tips' section, provide one additional, general tip for the specified '{crop}' at its current '{crop_stage}' to help increase yield or quality.
-    4.  Keep the language simple and direct. Use emojis.
+    You are a Zambian agriculture expert. Provide farming advice for:
+    
+    **Location:** {city}, Zambia
+    **Agro-Climatic Zone:** {agro_climatic_zone}
+    **Current Weather:**
+    - Temperature: {temp}°C
+    - Conditions: {conditions}
+    - Humidity: {humidity}%
+    
+    **Crop Information:**
+    - Crop: {crop}
+    - Growth Stage: {crop_stage}
+    
+    **Structured Advice from Rules:** {json.dumps(rule_based_advice)}
+    
+    **Language:** Respond entirely in '{lang}'
+    
+    **Provide:**
+    1. **Weather Impact:** How does current weather affect this crop at this stage?
+    2. **Immediate Actions:** What should the farmer do in next 3-7 days?
+    3. **Irrigation Advice:** Water needs based on current weather
+    4. **Risk Alert:** Any weather-related risks (frost, heat stress, heavy rain, drought)?
+    5. **Fertilizer Timing:** Should they apply nutrients now?
+    6. **Productivity Tips:** One specific tip for '{crop}' at '{crop_stage}' to achieve better yields
+    
+    **Zambian Context:**
+    - Main crops: {', '.join(config.ZAMBIAN_CROPS[:7])}
+    - Rainy Season: {config.RAINY_SEASON}
+    - Dry Season: {config.DRY_SEASON}
+    - Use Kwacha (K) for prices
+    - Use hectares for area, kg for weight, liters for volume
+    - Reference local suppliers: ZamSeed, Omnia, Yara
+    
+    Keep advice practical for Zambian small-scale farmers. Use emojis and bullet points.
     """
 
-    api_key = config.GEMINI_API_KEY 
-    api_url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={api_key}"
-    payload = {"contents": [{"role": "user", "parts": [{"text": prompt}]}]}
-
     try:
-        response = requests.post(api_url, json=payload, headers={'Content-Type': 'application/json'}, timeout=20)
-        response.raise_for_status()
-        result = response.json()
-        
-        ai_summary = result['candidates'][0]['content']['parts'][0]['text'] if 'candidates' in result else "Could not generate AI summary."
+        response = groq_client.chat.completions.create(
+            model=config.AI_MODEL,
+            messages=[{"role": "user", "content": prompt}],
+            temperature=0.7,
+            max_tokens=800
+        )
 
-    except requests.exceptions.RequestException as e:
+        ai_summary = response.choices[0].message.content
+
+        return {
+            "agro_climatic_zone": agro_climatic_zone,
+            "live_weather": weather_data,
+            "ai_summary": ai_summary.strip(),
+            "status": "success"
+        }
+
+    except Exception as e:
         print(f"AI API Error: {e}")
-        ai_summary = "Could not connect to the AI service."
+        return {
+            "agro_climatic_zone": agro_climatic_zone,
+            "live_weather": weather_data,
+            "ai_summary": f"Unable to generate AI advice. Error: {str(e)}",
+            "status": "error"
+        }
 
-    return {
-        "agro_climatic_zone": agro_climatic_zone,
-        "live_weather": weather_data,
-        "ai_summary": ai_summary.strip()
-    }
+

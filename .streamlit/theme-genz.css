@@ -1,0 +1,282 @@
+/* 
+ * Kakumbi Agri AI - Gen-Z Theme Styles
+ * A gentle, accessible, Gen-Z-friendly theme with soft colors and smooth interactions
+ * 
+ * Color Palette:
+ * - Primary: #8B5CF6 (Deeper Lavender)
+ * - Secondary: #10B981 (Deeper Mint)
+ * - Accent: #F43F5E (Deeper Coral)
+ * - Background: #FFF7F3 (Soft Cream)
+ * - Surface: #FFFFFF (White)
+ * - Text: #0F172A (Dark Slate)
+ * - Muted: #6B7280 (Gray)
+ */
+
+:root {
+  /* Gen-Z Color Palette */
+  --genz-bg: #FFF7F3;
+  --genz-surface: #FFFFFF;
+  --genz-primary: #8B5CF6;
+  --genz-secondary: #059669;
+  --genz-accent: #F43F5E;
+  --genz-text: #0F172A;
+  --genz-muted: #6B7280;
+  --genz-light-bg: #F5F0FF;
+  
+  /* Gradients */
+  --genz-gradient-primary: linear-gradient(135deg, #8B5CF6 0%, #059669 100%);
+  --genz-gradient-warm: linear-gradient(135deg, #F43F5E 0%, #FFB6C1 100%);
+}
+
+/* Apply theme when .theme--genz class is present */
+.theme--genz {
+  background-color: var(--genz-bg);
+  color: var(--genz-text);
+}
+
+.theme--genz * {
+  --primary-color: var(--genz-primary);
+  --secondary-bg-color: var(--genz-light-bg);
+  --text-color: var(--genz-text);
+}
+
+/* Streamlit-specific overrides for Gen-Z theme */
+.theme--genz [data-testid="stAppViewContainer"] {
+  background-color: var(--genz-bg);
+}
+
+.theme--genz [data-testid="stSidebar"] {
+  background-color: var(--genz-surface);
+  border-right: 1px solid rgba(191, 162, 255, 0.1);
+}
+
+.theme--genz [data-testid="stHeader"] {
+  background-color: var(--genz-surface);
+  border-bottom: 1px solid rgba(191, 162, 255, 0.1);
+}
+
+/* Button styling */
+.theme--genz button[kind="primary"] {
+  background: var(--genz-gradient-primary);
+  color: var(--genz-text);
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.theme--genz button[kind="primary"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(191, 162, 255, 0.3);
+}
+
+/* Tab styling */
+.theme--genz [data-testid="stTabs"] [role="tablist"] button {
+  color: var(--genz-muted);
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.theme--genz [data-testid="stTabs"] [role="tablist"] button[aria-selected="true"] {
+  color: var(--genz-primary);
+  border-bottom-color: var(--genz-primary);
+}
+
+/* Container/Box styling */
+.theme--genz [data-testid="stContainer"] {
+  background-color: var(--genz-surface);
+  border-radius: 12px;
+  border: 1px solid rgba(191, 162, 255, 0.1);
+}
+
+/* Input fields */
+.theme--genz input,
+.theme--genz textarea,
+.theme--genz select {
+  background-color: var(--genz-light-bg);
+  border: 1px solid rgba(191, 162, 255, 0.2);
+  color: var(--genz-text);
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.theme--genz input:focus,
+.theme--genz textarea:focus,
+.theme--genz select:focus {
+  border-color: var(--genz-primary);
+  box-shadow: 0 0 0 3px rgba(191, 162, 255, 0.1);
+}
+
+/* Info/Warning/Error boxes */
+.theme--genz [data-testid="stAlert"] {
+  border-radius: 8px;
+  border-left: 4px solid var(--genz-primary);
+}
+
+.theme--genz [data-testid="stAlert"][kind="info"] {
+  background-color: rgba(191, 162, 255, 0.05);
+  border-left-color: var(--genz-primary);
+}
+
+.theme--genz [data-testid="stAlert"][kind="success"] {
+  background-color: rgba(164, 244, 215, 0.05);
+  border-left-color: var(--genz-secondary);
+}
+
+.theme--genz [data-testid="stAlert"][kind="warning"] {
+  background-color: rgba(255, 138, 155, 0.05);
+  border-left-color: var(--genz-accent);
+}
+
+.theme--genz [data-testid="stAlert"][kind="error"] {
+  background-color: rgba(255, 138, 155, 0.1);
+  border-left-color: var(--genz-accent);
+}
+
+/* Expander styling */
+.theme--genz [data-testid="stExpander"] {
+  border: 1px solid rgba(191, 162, 255, 0.1);
+  border-radius: 8px;
+}
+
+.theme--genz [data-testid="stExpander"] button {
+  color: var(--genz-primary);
+}
+
+/* Metric styling */
+.theme--genz [data-testid="stMetric"] {
+  background-color: var(--genz-light-bg);
+  border-radius: 8px;
+  padding: 16px;
+  border: 1px solid rgba(191, 162, 255, 0.1);
+}
+
+/* Selectbox/Multiselect */
+.theme--genz [data-testid="stSelectbox"],
+.theme--genz [data-testid="stMultiSelect"] {
+  border-radius: 6px;
+}
+
+/* Smooth transitions for all interactive elements */
+.theme--genz * {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Accessibility: Ensure sufficient contrast */
+.theme--genz {
+  --text-color: #0F172A;  /* WCAG AA compliant for normal text */
+}
+
+/* Spinner/Loading animation - subtle */
+.theme--genz [data-testid="stSpinner"] {
+  color: var(--genz-primary);
+}
+
+/* Markdown text */
+.theme--genz [data-testid="stMarkdown"] {
+  color: var(--genz-text);
+}
+
+.theme--genz [data-testid="stMarkdown"] h1,
+.theme--genz [data-testid="stMarkdown"] h2,
+.theme--genz [data-testid="stMarkdown"] h3 {
+  color: var(--genz-primary);
+}
+
+/* Link styling */
+.theme--genz a {
+  color: var(--genz-primary);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.theme--genz a:hover {
+  border-bottom-color: var(--genz-primary);
+}
+
+/* Dataframe styling */
+.theme--genz [data-testid="stDataFrame"] {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.theme--genz [data-testid="stDataFrame"] table {
+  border-collapse: collapse;
+}
+
+.theme--genz [data-testid="stDataFrame"] th {
+  background-color: var(--genz-light-bg);
+  color: var(--genz-primary);
+  font-weight: 600;
+}
+
+.theme--genz [data-testid="stDataFrame"] tr:hover {
+  background-color: rgba(191, 162, 255, 0.05);
+}
+
+/* Divider styling */
+.theme--genz hr {
+  border: none;
+  border-top: 1px solid rgba(191, 162, 255, 0.1);
+  margin: 1.5rem 0;
+}
+
+/* Caption text */
+.theme--genz [data-testid="stCaption"] {
+  color: var(--genz-muted);
+}
+
+/* Sidebar specific */
+.theme--genz [data-testid="stSidebar"] [data-testid="stMarkdown"] h1,
+.theme--genz [data-testid="stSidebar"] [data-testid="stMarkdown"] h2,
+.theme--genz [data-testid="stSidebar"] [data-testid="stMarkdown"] h3 {
+  color: var(--genz-primary);
+}
+
+/* File uploader */
+.theme--genz [data-testid="stFileUploader"] {
+  border: 2px dashed rgba(191, 162, 255, 0.3);
+  border-radius: 8px;
+  background-color: rgba(191, 162, 255, 0.02);
+}
+
+.theme--genz [data-testid="stFileUploader"]:hover {
+  border-color: var(--genz-primary);
+  background-color: rgba(191, 162, 255, 0.05);
+}
+
+/* Chat message styling */
+.theme--genz [data-testid="stChatMessage"] {
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.theme--genz [data-testid="stChatMessage"][data-testid*="user"] {
+  background-color: rgba(191, 162, 255, 0.1);
+  border-left: 4px solid var(--genz-primary);
+}
+
+.theme--genz [data-testid="stChatMessage"][data-testid*="assistant"] {
+  background-color: rgba(164, 244, 215, 0.05);
+  border-left: 4px solid var(--genz-secondary);
+}
+
+/* Smooth scrollbar for webkit browsers */
+.theme--genz ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.theme--genz ::-webkit-scrollbar-track {
+  background: var(--genz-light-bg);
+}
+
+.theme--genz ::-webkit-scrollbar-thumb {
+  background: var(--genz-primary);
+  border-radius: 4px;
+}
+
+.theme--genz ::-webkit-scrollbar-thumb:hover {
+  background: rgba(191, 162, 255, 0.8);
+}

@@ -1,0 +1,12 @@
+{
+  "app": {
+    "header": "🇿🇲 Kakumbi Agri AI",
+    "subheader": "Icitumbulusha ca Ukulima mu Zambia 🌽",
+    "chooseLanguage": "Salako Umulaka:",
+    "sidebarInfo": "Salako umulaka uwikondwelesha kuti upate icitumbulusha ca Kakumbi."
+  },
+  "tabs": {
+    "expertDiagnosis": "👩‍⚕️ Ukubomfya Fyakula",
+    "marketPrices": "📈 Imtengo sha Misika"
+  }
+}

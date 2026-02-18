@@ -42,11 +42,11 @@ def read_root():
     return {"Project": "KrishiMitra 2.0+ Backend"}
 
 @app.get("/api/v1/weather")
-def get_weather(city: str = "Udaipur", state: str = "Rajasthan"):
+def get_weather(city: str = "Lusaka", state: str = "Lusaka"):
     return weather.get_weather_data(city, state)
 
 @app.get("/api/v1/agri_advice")
-async def get_agri_advice(city: str = "Udaipur", state: str = "Rajasthan", crop: str = "wheat", crop_stage: str = "Sowing", lang: str = "en"):
+async def get_agri_advice(city: str = "Lusaka", state: str = "Lusaka", crop: str = "Maize", crop_stage: str = "Sowing", lang: str = "en"):
     return await agri_advisor.generate_agri_advice(city, state, crop, crop_stage, lang)
 
 # --- NEW: Expert Diagnosis & Productivity Endpoint ---
@@ -83,16 +83,44 @@ async def detect_disease(image: UploadFile = File(...)):
     return disease_detection.simulate_disease_detection(image)
 
 @app.post("/api/v1/govt_schemes")
-def get_govt_schemes(profile: FarmerProfile, state: str = "Rajasthan", lang: str = "en"):
+def get_govt_schemes(profile: FarmerProfile, state: str = "Lusaka", lang: str = "en"):
     farmer_profile_dict = profile.dict(exclude_none=True)
     return govt_schemes.get_schemes_for_farmer(state, farmer_profile_dict, lang)
 
 @app.get("/api/v1/generate_audio")
-def generate_audio(text: str = "Welcome to KrishiMitra", lang: str = "en"):
-    audio_stream = tts.generate_audio_from_text(text, lang)
-    if audio_stream:
-        return StreamingResponse(audio_stream, media_type="audio/mpeg")
-    return {"error": "Could not generate audio."}
+def generate_audio(text: str = "Welcome to Kakumbi Agri AI", lang: str = "en"):
+    """
+    Generate audio from text in the specified language with smart fallback.
+    
+    Supports: 
+    - English (en) - FULLY SUPPORTED
+    - Nyanja (ny) - FULLY SUPPORTED
+    - Bemba (bem) - Falls back to English with notification
+    - Tonga (to) - Falls back to English with notification
+    - Lozi (lo) - Falls back to English with notification
+    
+    Returns:
+    - Audio stream if successful
+    - JSON error response if language not supported (frontend handles fallback)
+    """
+    result = tts.generate_audio_from_text(text, lang)
+
+    if result['success'] and result['audio']:
+        # Return audio stream
+        return StreamingResponse(
+            result['audio'],
+            media_type="audio/mpeg",
+            headers={"Content-Disposition": "inline"}
+        )
+    else:
+        # Return error info so frontend can handle fallback
+        return {
+            "error": result['message'],
+            "success": False,
+            "language_requested": result['language_requested'],
+            "language_used": result['language_used'],
+            "is_fallback": result['is_fallback']
+        }
 
 @app.post("/api/v1/chatbot")
 async def handle_chat(chat_request: ChatRequest):
