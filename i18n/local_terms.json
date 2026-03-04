@@ -1,0 +1,48 @@
+{
+  "en": {
+    "no_issues_detected": "No immediate issues detected. Continue normal activities.",
+    "no_action": "No specific action recommended.",
+    "monitor_moisture_and_wait": "Monitor soil moisture; avoid unnecessary inputs.",
+    "reassess_and_plan": "Reassess conditions and follow up as needed.",
+    "normal_care_day1": "Maintain regular crop care.",
+    "normal_care_day2": "Monitor crop and weather.",
+    "normal_care_day3": "Prepare for next activities.",
+    "irrigation": "Irrigation",
+    "farm_size": "Farm size",
+    "what_should_i_do": "What should I do today?",
+    "weather_summary": "Weather summary",
+    "crop_advice": "Crop-specific advice",
+    "fun_fact": "Fun fact"
+  },
+  "bem": {
+    "no_issues_detected": "Takuli mfundo yakubako. Pokalipo ntchito zikusala.",
+    "no_action": "Palibe ntchito yabwino kuyenera.",
+    "monitor_moisture_and_wait": "Chitani kuyang'ana madzi mwa nthaka; musalole zinthu zosafunikira.",
+    "reassess_and_plan": "Onaninso momwe zilili ndiponso pangani dongosolo.",
+    "normal_care_day1": "Yanjanitsani chisangalalo cha mbewu.",
+    "normal_care_day2": "Yang'anirani mbewu ndi nyengo.",
+    "normal_care_day3": "Konzani ntchito zotsatira.",
+    "irrigation": "Kuyamwa madzi",
+    "farm_size": "Kukula kwa famu",
+    "what_should_i_do": "Ndigwe kochita lero?",
+    "weather_summary": "Maonekedwe a nyengo",
+    "crop_advice": "Malangizo a mbewu",
+    "fun_fact": "Chidziwitso chachifundo"
+  },
+  "ny": {
+    "no_issues_detected": "Palibe vuto lapansipa. Pokhalabe ndi ntchito zambiri.",
+    "no_action": "Palibe ntchito yomwe ilimbikitsidwa.",
+    "monitor_moisture_and_wait": "Yang'anirani chinyezi cha nthaka; musachite zinthu zosafunika.",
+    "reassess_and_plan": "Onetsani ndondomeko ndikonzanso ngati kuli kofunikira.",
+    "normal_care_day1": "Pitirani patsogolo ndi chisamaliro chabwinobwino.",
+    "normal_care_day2": "Yang'anirani mbewu ndi nyengo.",
+    "normal_care_day3": "Konzani zomwe mutsankhe.",
+    "irrigation": "Kuyamika madzi",
+    "farm_size": "Kukula kwa minda",
+    "what_should_i_do": "N'chiyani chimene ndiyenera kuchita lero?",
+    "weather_summary": "Zomwe zakuchitikira nyengo",
+    "crop_advice": "Malangizo pa mbewu",
+    "fun_fact": "Chifukwa chofunika"
+  }
+}
+

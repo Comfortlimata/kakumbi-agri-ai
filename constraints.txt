@@ -1,0 +1,7 @@
+# constraints.txt
+# Use with: pip install -r requirements.txt -c constraints.txt
+# This file HARD PINS versions that must never be upgraded.
+# bcrypt 5.x removed __about__ module, permanently breaking passlib 1.7.4
+bcrypt==4.2.1
+passlib==1.7.4
+

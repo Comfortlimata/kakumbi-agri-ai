@@ -1,0 +1,48 @@
+name: Validate batch files
+
+on:
+  push:
+    paths:
+      - 'START_ADMIN.bat'
+      - 'START_AGRITECH.bat'
+  pull_request:
+    paths:
+      - 'START_ADMIN.bat'
+      - 'START_AGRITECH.bat'
+  workflow_dispatch: {}
+
+jobs:
+  check-encoding:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate batch files are ASCII and have no BOM
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+import sys
+from pathlib import Path
+files = ["START_ADMIN.bat", "START_AGRITECH.bat"]
+failed = False
+for fn in files:
+    p = Path(fn)
+    if not p.exists():
+        print(f"[WARN] {fn}: not present in repo")
+        continue
+    b = p.read_bytes()
+    if b.startswith(b"\xEF\xBB\xBF"):
+        print(f"[ERROR] {fn}: contains UTF-8 BOM (remove it and save as ASCII/UTF-8 without BOM)")
+        failed = True
+    # Check for bytes > 127
+    nonascii = [i for i,ch in enumerate(b) if ch > 127]
+    if nonascii:
+        print(f"[ERROR] {fn}: contains non-ASCII bytes at positions: {nonascii[:10]}{'...' if len(nonascii)>10 else ''}")
+        failed = True
+if failed:
+    sys.exit(1)
+print('OK: batch files are ASCII and BOM-free')
+PY
+

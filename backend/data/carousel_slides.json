@@ -1,0 +1,65 @@
+{
+  "slide_duration_ms": 4000,
+  "slides": [
+    {
+      "id": "slide_001",
+      "title": "🚀 MADE BY COMFORT LIMATA",
+      "subtitle": "Smart Farming Solutions for Modern Agriculture",
+      "badge": "LIVE",
+      "badge_color": "#66bb6a",
+      "bg_gradient": "linear-gradient(135deg, #1b5e20 0%, #2e7d32 55%, #388e3c 100%)",
+      "icon": "🌾",
+      "image_url": "",
+      "is_active": true,
+      "order": 1
+    },
+    {
+      "id": "slide_002",
+      "title": "🌦️ Seasonal Outlook 2025/26",
+      "subtitle": "Above-normal rains expected — prepare early for optimal planting",
+      "badge": "WEATHER",
+      "badge_color": "#29b6f6",
+      "bg_gradient": "linear-gradient(135deg, #0d47a1 0%, #1565c0 55%, #1976d2 100%)",
+      "icon": "🌧️",
+      "image_url": "",
+      "is_active": true,
+      "order": 2
+    },
+    {
+      "id": "slide_003",
+      "title": "🐛 Fall Armyworm Alert",
+      "subtitle": "High risk in Eastern & Central provinces — scout fields weekly",
+      "badge": "ALERT",
+      "badge_color": "#ef5350",
+      "bg_gradient": "linear-gradient(135deg, #b71c1c 0%, #c62828 55%, #d32f2f 100%)",
+      "icon": "⚠️",
+      "image_url": "",
+      "is_active": true,
+      "order": 3
+    },
+    {
+      "id": "slide_004",
+      "title": "💰 Maize Price Update",
+      "subtitle": "Lusaka market: K750/50kg bag · Copperbelt: K720/50kg bag",
+      "badge": "MARKET",
+      "badge_color": "#4126ff",
+      "bg_gradient": "linear-gradient(135deg, #e65100 0%, #ef6c00 55%, #f57c00 100%)",
+      "icon": "📈",
+      "image_url": "",
+      "is_active": true,
+      "order": 4
+    },
+    {
+      "id": "slide_005",
+      "title": "🌱 FISP Input Distribution",
+      "subtitle": "Subsidised fertiliser & seed packs now available — check eligibility",
+      "badge": "PROGRAM",
+      "badge_color": "#ab47bc",
+      "bg_gradient": "linear-gradient(135deg, #4a148c 0%, #6a1b9a 55%, #7b1fa2 100%)",
+      "icon": "🏛️",
+      "image_url": "",
+      "is_active": true,
+      "order": 5
+    }
+  ]
+}

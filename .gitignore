@@ -41,6 +41,12 @@ locales/*.bak.*
 .env
 .env.local
 
+# Database files (contain user PII)
+backend/data/*.db
+backend/data/app_users.json
+backend/data/app_users.json.bak
+backend/data/guest_sessions.json
+
 # OS
 .DS_Store
 Thumbs.db

@@ -1,0 +1,25 @@
+{
+  "crop": "maize",
+  "rules": [
+    {
+      "rule_id": "maize_drought_mulch",
+      "conditions": [
+        {"param": "forecast_rain_mm_next_3_days", "op": "<", "value": 5},
+        {"param": "current_temperature_c", "op": ">", "value": 32}
+      ],
+      "actions": ["Apply mulching to conserve soil moisture", "Reduce evaporation by covering soil with crop residues"],
+      "severity": "medium",
+      "description": "When hot and no rain expected, conserve moisture"
+    },
+    {
+      "rule_id": "maize_heavy_rain_draining",
+      "conditions": [
+        {"param": "forecast_rain_mm_next_3_days", "op": ">=", "value": 30}
+      ],
+      "actions": ["Prepare drainage channels", "Delay fertilizer application until soils dry"],
+      "severity": "high",
+      "description": "When heavy rain expected, protect from waterlogging"
+    }
+  ]
+}
+

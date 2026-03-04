@@ -1,18 +1,136 @@
 {
   "general_rules": [
-    "High humidity (above 80%) after rain can increase the risk of fungal diseases like blight and rust.",
-    "Do not apply pesticide or fertilizer if heavy rain is expected within the next 24 hours, as it will wash away.",
-    "A sudden temperature drop below 10°C can cause stress to warm-weather crops.",
-    "Consistent wind speeds above 20 kph can lead to soil moisture loss and may damage young plants."
+    "High humidity above 80% after rain increases the risk of fungal diseases like grey leaf spot and rust on maize.",
+    "Do not apply pesticide or fertilizer if heavy rain is expected within 24 hours — it will wash away and waste money.",
+    "Maize planted after mid-January in Zambia often underperforms due to shortened growing season.",
+    "A dry spell of more than 14 days during grain filling stage will significantly reduce maize yield.",
+    "Zambia's rainy season runs November to April. Dry season runs May to October.",
+    "Sandy soils in Southern and Western Province need more frequent watering and organic matter.",
+    "Always test your soil before applying fertilizer — both basal (D-compound) and top dressing (Urea) must be applied at correct times.",
+    "Fall Armyworm attacks maize from seedling to tassel stage — scout your fields every 3 days during rainy season.",
+    "Burning crop residue destroys soil organisms and nutrients. Mulching or composting is preferred.",
+    "Intercropping maize with legumes like cowpeas or groundnuts improves soil nitrogen naturally."
   ],
+  "seasons": {
+    "rainy_season": {
+      "months": "November to April",
+      "activities": ["Land preparation", "Planting maize, soybean, groundnuts, cotton", "Fertilizer application", "Weeding", "Pest scouting"],
+      "risks": ["Fall Armyworm", "Flooding in low-lying areas", "Fungal diseases", "Leaching of nutrients"]
+    },
+    "dry_season": {
+      "months": "May to October",
+      "activities": ["Harvesting", "Irrigated vegetable farming", "Land preparation for next season", "Storage management"],
+      "risks": ["Drought", "Grain storage pests like weevils", "Fire outbreaks in dry bush areas"]
+    }
+  },
   "crop_specific": {
-    "wheat": [
-      "Optimal sowing time for wheat in Rajasthan is early November when temperatures are cooler.",
-      "Yellow rust is a common disease for wheat in high-humidity conditions."
-    ],
-    "tomato": [
-      "Tomato plants require staking for support as they grow.",
-      "Blight is a major risk for tomatoes during monsoon season."
-    ]
-  }
+    "maize": {
+      "planting_time": "Mid-November to mid-December (optimal for most provinces)",
+      "spacing": "90cm between rows, 25cm between plants (1 seed per hole)",
+      "fertilizer": {
+        "basal": "D-Compound at 200kg/ha at planting",
+        "top_dressing": "Urea at 200kg/ha when maize is knee-high (4-6 weeks after planting)"
+      },
+      "common_diseases": [
+        "Grey Leaf Spot — caused by high humidity and poor air circulation",
+        "Northern Corn Leaf Blight — causes long tan lesions on leaves",
+        "Maize Streak Virus — spread by leafhoppers, causes yellow streaks",
+        "Common Rust — orange pustules on leaves"
+      ],
+      "common_pests": [
+        "Fall Armyworm (Spodoptera frugiperda) — eats leaves and growing point",
+        "Maize Weevil — destroys stored grain",
+        "Stalk Borer — bores into stem causing dead heart symptom"
+      ],
+      "recommended_varieties": ["SC403", "SC513", "DKC8033", "ZMS606", "PAN53", "MRI514"],
+      "harvest_time": "April to May (140-160 days from planting)"
+    },
+    "groundnuts": {
+      "planting_time": "November to December",
+      "spacing": "45cm between rows, 15cm between plants",
+      "fertilizer": "Gypsum at 200kg/ha at pegging stage improves pod filling",
+      "common_diseases": ["Groundnut Rosette Virus — spread by aphids, causes stunting", "Leaf Spot — circular brown spots on leaves", "Aspergillus ear rot — aflatoxin risk in poorly dried nuts"],
+      "harvest_time": "March to April"
+    },
+    "soybean": {
+      "planting_time": "November to December",
+      "spacing": "45cm between rows, 5cm between seeds",
+      "fertilizer": "Inoculate seed with Rhizobium before planting — reduces need for nitrogen fertilizer",
+      "common_diseases": ["Soybean Rust — major fungal threat, apply fungicide at first sign", "Frogeye Leaf Spot", "Bacterial Pustule"],
+      "harvest_time": "March to April"
+    },
+    "cassava": {
+      "planting_time": "Any time but best at start of rains — November",
+      "spacing": "1m x 1m",
+      "fertilizer": "Responds well to organic manure; NPK 10:20:10 for better yield",
+      "common_diseases": ["Cassava Mosaic Virus — causes distorted yellow leaves, plant resistant varieties", "Cassava Brown Streak Disease — internal rot of tuber", "Cassava Bacterial Blight — leaf wilting and stem die-back"],
+      "recommended_varieties": ["Mweru", "Bangweulu", "Chila", "Nalumino"],
+      "harvest_time": "10-24 months depending on variety"
+    },
+    "cotton": {
+      "planting_time": "November to December",
+      "spacing": "90cm between rows, 30cm between plants",
+      "fertilizer": "Basal: D-Compound 150kg/ha; Top dress: Urea 100kg/ha",
+      "common_pests": ["Bollworm — damages cotton bolls", "Aphids — cause leaf curling and reduced yield", "Whitefly — spreads viruses"],
+      "harvest_time": "May to July"
+    },
+    "tobacco": {
+      "planting_time": "Seedbed: July-August; Transplant: November-December",
+      "spacing": "1.2m between rows, 0.5m between plants",
+      "curing": "Flue-cured tobacco requires proper barn curing at 35-70°C",
+      "common_diseases": ["Blue Mould — grey mould in nursery, treat with Ridomil", "Black Shank — root rot, use resistant varieties", "Mosaic Virus — spread by aphids"],
+      "harvest_time": "March to May"
+    },
+    "sweet_potato": {
+      "planting_time": "November to January or under irrigation in dry season",
+      "spacing": "1m between rows, 30cm between vines",
+      "common_diseases": ["Sweet Potato Virus Disease — causes leaf distortion", "Weevils — bore into roots, use clean planting material"],
+      "recommended_varieties": ["Naspot 1", "Naspot 3", "Mugande"]
+    },
+    "beans": {
+      "planting_time": "November to December (main season), July-August (dry season with irrigation)",
+      "spacing": "45cm between rows, 10cm between seeds",
+      "fertilizer": "Basal: D-Compound 100kg/ha; Avoid high nitrogen",
+      "common_diseases": ["Bean Common Mosaic Virus", "Anthracnose — dark sunken spots on pods", "Angular Leaf Spot"],
+      "harvest_time": "February to March"
+    }
+  },
+  "pest_management": {
+    "fall_armyworm": {
+      "identification": "Look for ragged leaf damage, frass (excrement) in whorl, small caterpillars 1-4cm with inverted Y on head",
+      "organic_treatment": ["Neem extract spray on whorls", "Ash mixed with sand poured into whorl", "Pick caterpillars by hand early morning"],
+      "chemical_treatment": ["Coragen (chlorantraniliprole)", "Ampligo (lambda-cyhalothrin + chlorantraniliprole)", "Karate (lambda-cyhalothrin) for severe infestations"],
+      "prevention": "Scout fields every 3-4 days from seedling stage. Plant early in November for less pressure."
+    },
+    "maize_weevil": {
+      "identification": "Small reddish-brown beetles in stored grain, grain has small round exit holes",
+      "organic_treatment": ["Dry grain to below 12% moisture", "Use hermetic bags (Pics bags)", "Add dried neem leaves to grain"],
+      "chemical_treatment": ["Actellic Super dust (pirimiphos-methyl + permethrin) applied to grain"],
+      "prevention": "Clean storage facilities before filling. Never mix old grain with new grain."
+    }
+  },
+  "soil_management": {
+    "soil_types_zambia": {
+      "sandy_soils": "Common in Western, Southern Province — low water retention, low nutrients. Add manure and compost.",
+      "clay_soils": "Common in Central, Eastern Province — high water retention, good nutrients but can waterlog.",
+      "loam_soils": "Best for farming — mix of sand, silt, clay. Found across most provinces."
+    },
+    "lime_application": "If soil pH is below 5.5, apply agricultural lime (2-3 tonnes/ha) to reduce acidity. Maize needs pH 5.5-7.0.",
+    "organic_matter": "Apply 5-10 tonnes/ha of cattle or chicken manure to improve soil structure and water holding.",
+    "conservation_farming": "Minimum tillage, permanent planting basins, and crop residue retention preserve soil moisture and reduce weeding."
+  },
+  "storage_tips": [
+    "Dry maize to below 12.5% moisture content before storage to prevent mould and weevil damage.",
+    "Use hermetic storage bags (PICS bags, GrainPro) to store maize without chemicals for up to 12 months.",
+    "Store bags on wooden pallets — never directly on the ground or touching walls.",
+    "Inspect stored grain every 2 weeks for signs of pests or moisture.",
+    "For small quantities, metal silos or clay pots sealed with mud are effective traditional options."
+  ],
+  "water_management": [
+    "Conservation farming planting basins (25cm x 25cm x 15cm) capture rainwater and reduce runoff.",
+    "Mulching with dry grass reduces soil moisture evaporation by up to 50%.",
+    "Treadle pumps can lift water from streams or boreholes for dry season irrigation at low cost.",
+    "Drip irrigation saves 40-60% water compared to flood irrigation — ideal for vegetables.",
+    "Dig bunds (ridges) along contour lines on slopes to prevent soil erosion and trap water."
+  ]
 }

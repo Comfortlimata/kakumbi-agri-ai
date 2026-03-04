@@ -1,0 +1,3 @@
+bcrypt version: 4.2.1
+hash: $2b$12$dndnP5NaCmp/.xmA3kjrEe42cBInCxb6m/.1uEmWHURziakVmyH6G
+verify: True
