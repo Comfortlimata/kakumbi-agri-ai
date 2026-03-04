@@ -1,0 +1,11 @@
+﻿git.exe : fatal: 'origin' does not appear to be a git repository
+At line:1 char:254
++ ... -A 2>&1 | Out-File nul; git.exe push origin HEAD --force 2>&1 | Out-F ...
++                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: 'origin'... git repository:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
